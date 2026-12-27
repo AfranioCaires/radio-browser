@@ -25,7 +25,8 @@
   --menu: light-dark(hsl(0 0% 100% / 0.7), hsl(0 0% 6% / 0.68));
   --rail: light-dark(hsl(0 0% 0% / 0.18), hsl(0 0% 100% / 0.24));
   --scrim: light-dark(hsl(0 0% 0% / 0.36), hsl(0 0% 0% / 0.6));
-  --segment: light-dark(hsl(0 0% 100%), hsl(0 0% 32%));
+  --segment: light-dark(hsl(0 0% 100% / 0.8), hsl(0 0% 100% / 0.18));
+  --separator: light-dark(hsl(0 0% 0% / 0.1), hsl(0 0% 100% / 0.1));
   --switch: light-dark(hsl(135 59% 49%), hsl(135 64% 50%));
   --danger: light-dark(hsl(4 74% 42%), hsl(4 90% 70%));
   --danger-fill: light-dark(hsl(4 74% 46%), hsl(4 80% 56%));
@@ -93,6 +94,7 @@
   --color-rail: var(--rail);
   --color-scrim: var(--scrim);
   --color-segment: var(--segment);
+  --color-separator: var(--separator);
   --color-switch: var(--switch);
   --color-danger: var(--danger);
   --color-danger-fill: var(--danger-fill);

@@ -25,7 +25,7 @@ export function SegmentedControl<Value extends string>({
     >
       <span
         aria-hidden
-        className='absolute inset-y-[3px] left-[3px] rounded-full bg-segment shadow-rim transition-transform duration-200 ease-out'
+        className='absolute inset-y-[3px] left-[3px] rounded-full bg-segment transition-transform duration-200 ease-out'
         style={{
           width: `calc((100% - 6px) / ${options.length})`,
           transform: `translateX(${selectedIndex * 100}%)`,
