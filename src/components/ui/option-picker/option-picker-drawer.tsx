@@ -1,5 +1,7 @@
 import { cloneElement } from 'react'
 
+import { useBackButton } from '@/hooks/use-back-button'
+
 import { SheetDrawer } from '../sheet/sheet-drawer'
 import type { OptionPickerSurfaceProps } from './option-picker-surface'
 
@@ -10,6 +12,8 @@ export function OptionPickerDrawer({
   onOpenChange,
   children,
 }: OptionPickerSurfaceProps) {
+  useBackButton(open, () => onOpenChange(false))
+
   return (
     <>
       {cloneElement(trigger as React.ReactElement<React.ComponentProps<'button'>>, {
