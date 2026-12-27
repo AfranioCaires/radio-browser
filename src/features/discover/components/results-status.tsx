@@ -6,6 +6,7 @@ interface ResultsStatusProps {
   hasFailed: boolean
   hasMore: boolean
   total: number
+  emptyMessage: string
   onRetry: () => void
 }
 
@@ -14,6 +15,7 @@ export function ResultsStatus({
   hasFailed,
   hasMore,
   total,
+  emptyMessage,
   onRetry,
 }: ResultsStatusProps) {
   const { t } = useTranslation()
@@ -37,7 +39,7 @@ export function ResultsStatus({
       {!isLoading &&
         !hasFailed &&
         !hasMore &&
-        (total > 0 ? t('endOfList') : t('noStationsFound'))}
+        (total > 0 ? t('endOfList') : emptyMessage)}
     </div>
   )
 }

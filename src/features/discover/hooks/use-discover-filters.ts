@@ -1,4 +1,5 @@
 import { useSearch } from '@tanstack/react-router'
+import { Navigation } from 'lucide-react'
 
 import { useTranslation } from '@/features/i18n/hooks/use-translation'
 import { useSettings } from '@/features/settings/hooks/use-settings'
@@ -6,8 +7,10 @@ import { STATION_SORTS } from '@/features/stations/api/search-stations'
 
 import { ANY_OPTION, getChoice } from '../lib/any-option'
 import { getDefaultCountry } from '../lib/default-country'
+import { ANY_COUNTRY, NEARBY } from '../lib/discover-search'
 import { SORT_MESSAGES } from '../lib/discover-title'
 import { BRAZILIAN_GENRES, getGenreFilterLabel, MORE_GENRES } from '../lib/genres'
+import { useLocationStore } from '../stores/location-store'
 import { useCountryOptions } from './use-country-options'
 import { useUpdateSearch } from './use-update-search'
 
@@ -20,7 +23,10 @@ export function useDiscoverFilters() {
   const update = useUpdateSearch()
   const defaultCountry = getDefaultCountry(homeCountry, search.q)
   const country = search.country ?? defaultCountry
-  const countryOptions = useCountryOptions(country)
+  const requestLocation = useLocationStore((state) => state.request)
+  const [anyCountry, ...countries] = useCountryOptions(
+    country === NEARBY ? ANY_COUNTRY : country,
+  )
 
   const listGenres = (genres: readonly string[], group: string) =>
     genres.map((genre) => ({ value: genre, label: getGenreFilterLabel(genre, t), group }))
@@ -30,9 +36,15 @@ export function useDiscoverFilters() {
       title: t('country'),
       value: country,
       defaultValue: defaultCountry,
-      options: countryOptions,
-      onChange: (value: string) =>
-        update({ country: getChoice(value, defaultCountry), state: undefined }),
+      options: [
+        ...(anyCountry ? [anyCountry] : []),
+        { value: NEARBY, label: t('nearMe'), icon: Navigation },
+        ...countries,
+      ],
+      onChange: (value: string) => {
+        if (value === NEARBY) requestLocation()
+        void update({ country: getChoice(value, defaultCountry), state: undefined })
+      },
     },
     genre: {
       title: t('genre'),

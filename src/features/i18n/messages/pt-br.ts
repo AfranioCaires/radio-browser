@@ -181,6 +181,20 @@ export const ptBR = {
     'As rádios que você ouvir aparecem aqui, da mais nova para a mais antiga.',
   removeFromHistory: 'Tirar do histórico: {name}',
   playing: 'Tocando',
+  sortTrending: 'Em alta',
+  trendingInBrazil: 'Em alta no Brasil',
+  nearMe: 'Perto de mim',
+  nearYou: 'Perto de você',
+  nearbyTitle: 'Rádios perto de você',
+  nearbyBody: 'Sua localização aproximada é usada só nesta busca e não fica salva.',
+  useMyLocation: 'Usar minha localização',
+  locationDeniedTitle: 'Sem acesso à localização',
+  locationDeniedBody: 'Libere a localização nas permissões do site e tente de novo.',
+  locationFailedTitle: 'Não achei onde você está',
+  locationFailedBody: 'Veja se a localização do aparelho está ligada.',
+  noStationsNearby: 'Nenhuma rádio informa que fica perto daqui.',
+  surpriseMe: 'Surpreenda-me',
+  surpriseFailed: 'Não deu para sortear uma rádio.',
 }
 
 export type MessageKey = keyof typeof ptBR

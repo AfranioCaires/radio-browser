@@ -16,4 +16,7 @@ export const stationSchema = z.object({
     .catch(undefined),
 })
 
-export type Station = z.infer<typeof stationSchema>
+export interface Station extends z.infer<typeof stationSchema> {
+  /** Only in a search by location. The schema drops it when a saved station is read. */
+  distanceKm?: number
+}

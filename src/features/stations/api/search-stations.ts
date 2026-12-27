@@ -1,18 +1,20 @@
 import { z } from 'zod'
 
+import type { Coordinates } from '../lib/coordinates'
 import { getGenreTags } from '../lib/genre-tags'
 import { parseStation } from '../lib/parse-station'
 import { LANGUAGE_TERMS, type StationLanguage } from '../lib/station-language'
 import { QUALITY_RANGES, type StationQuality } from '../lib/station-quality'
 import { fetchRadioBrowser } from './radio-browser-client'
 
-export const STATION_SORTS = ['popular', 'votes', 'name', 'quality'] as const
+export const STATION_SORTS = ['popular', 'trending', 'votes', 'name', 'quality'] as const
 
 export type StationSort = (typeof STATION_SORTS)[number]
 
 export interface StationQuery {
   name?: string
   country?: string
+  near?: Coordinates
   state?: string
   genre?: string
   language?: StationLanguage
@@ -29,6 +31,7 @@ const rankedStationsSchema = z.array(
   z.looseObject({
     name: z.string().catch(''),
     clickcount: z.number().catch(0),
+    clicktrend: z.number().catch(0),
     votes: z.number().catch(0),
     bitrate: z.number().catch(0),
   }),
@@ -38,6 +41,7 @@ type RankedStation = z.infer<typeof rankedStationsSchema>[number]
 
 const API_ORDER = {
   popular: 'clickcount',
+  trending: 'clicktrend',
   votes: 'votes',
   name: 'name',
   quality: 'bitrate',
@@ -51,6 +55,9 @@ function compareStations(sort: StationSort) {
   const field = API_ORDER[sort]
   return (a: RankedStation, b: RankedStation) => b[field] - a[field]
 }
+
+// Few stations say where they are, so outside the big cities the closest ones can be far.
+const NEARBY_DISTANCES_M = [100_000, 300_000]
 
 function createParams(query: StationQuery, { offset, limit }: Page) {
   const { name, country, state, language, quality, sort = 'popular' } = query
@@ -76,12 +83,11 @@ function createParams(query: StationQuery, { offset, limit }: Page) {
   return params
 }
 
-export async function searchStations(
+async function searchWith(
   query: StationQuery,
-  page: Page,
+  params: Record<string, string>,
   signal?: AbortSignal,
 ) {
-  const params = createParams(query, page)
   const search = async (filter: Record<string, string>) =>
     rankedStationsSchema.parse(
       await fetchRadioBrowser('stations/search', { ...params, ...filter }, signal),
@@ -97,4 +103,25 @@ export async function searchStations(
     .flat()
     .toSorted(compareStations(query.sort ?? 'popular'))
     .map(parseStation)
+}
+
+export async function searchStations(
+  query: StationQuery,
+  page: Page,
+  signal?: AbortSignal,
+) {
+  const params = createParams(query, page)
+  if (!query.near) return searchWith(query, params, signal)
+
+  const place = {
+    geo_lat: String(query.near.latitude),
+    geo_long: String(query.near.longitude),
+  }
+  for (const distance of NEARBY_DISTANCES_M) {
+    const area = { ...params, ...place, geo_distance: String(distance) }
+    const stations = await searchWith(query, area, signal)
+    if (stations.length > 0) return stations
+  }
+
+  return []
 }

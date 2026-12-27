@@ -182,4 +182,20 @@ export const fr: Messages = {
     'Les radios que vous écoutez apparaissent ici, de la plus récente à la plus ancienne.',
   removeFromHistory: 'Retirer de l’historique : {name}',
   playing: 'En lecture',
+  sortTrending: 'En hausse',
+  trendingInBrazil: 'En hausse au Brésil',
+  nearMe: 'Près de moi',
+  nearYou: 'Près de vous',
+  nearbyTitle: 'Radios près de vous',
+  nearbyBody:
+    'Votre position approximative sert uniquement à cette recherche et n’est pas enregistrée.',
+  useMyLocation: 'Utiliser ma position',
+  locationDeniedTitle: 'Pas d’accès à la position',
+  locationDeniedBody:
+    'Autorisez la position dans les autorisations du site, puis réessayez.',
+  locationFailedTitle: 'Position introuvable',
+  locationFailedBody: 'Vérifiez que la localisation de l’appareil est activée.',
+  noStationsNearby: 'Aucune radio n’indique être près d’ici.',
+  surpriseMe: 'Surprenez-moi',
+  surpriseFailed: 'Impossible de choisir une radio.',
 }

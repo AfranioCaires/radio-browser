@@ -7,12 +7,13 @@ import { STATION_QUALITIES } from '@/features/stations/lib/station-quality'
 import { GENRES } from './genres'
 
 export const ANY_COUNTRY = 'all'
+export const NEARBY = 'near'
 
 export const discoverSearchSchema = z.object({
   q: z.string().optional().catch(undefined),
   country: z
     .string()
-    .regex(/^([A-Z]{2}|all)$/)
+    .regex(/^([A-Z]{2}|all|near)$/)
     .optional()
     .catch(undefined),
   state: z.string().min(1).optional().catch(undefined),

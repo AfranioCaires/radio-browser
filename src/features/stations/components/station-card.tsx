@@ -14,6 +14,7 @@ interface StationCardProps {
   station: Station
   queue: Station[]
   featured?: boolean
+  distanceKm?: number
   action?: ReactNode
 }
 
@@ -21,12 +22,14 @@ export function StationCard({
   station,
   queue,
   featured = false,
+  distanceKm,
   action,
 }: StationCardProps) {
   const { t } = useTranslation()
   const { name, details, isCurrent, isActive, hasFailed, play } = useStationCard(
     station,
     queue,
+    distanceKm,
   )
 
   return (

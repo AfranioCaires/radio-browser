@@ -21,7 +21,17 @@ it.each<[StationQuery, string]>([
     'Samba e pagode · Minas Gerais',
   ],
   [{ language: 'ja', sort: 'votes' }, 'Mais votadas · Japonês'],
+  [{ country: 'BR', sort: 'trending' }, 'Em alta no Brasil'],
   [{}, 'Mais ouvidas'],
 ])('names the list for %j', (query, title) => {
   expect(getDiscoverTitle(query, createTranslate('pt-BR'), 'pt-BR')).toBe(title)
+})
+
+it('names the list of stations nearby', () => {
+  const t = createTranslate('pt-BR')
+
+  expect(getDiscoverTitle({ country: '' }, t, 'pt-BR', true)).toBe('Perto de você')
+  expect(getDiscoverTitle({ genre: 'jazz' }, t, 'pt-BR', true)).toBe(
+    'Jazz · Perto de você',
+  )
 })

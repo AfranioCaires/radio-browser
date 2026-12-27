@@ -42,3 +42,24 @@ it('puts the spellings of a genre in one list, in order', async () => {
     tagExact: 'true',
   })
 })
+
+it('looks farther when there is nothing nearby', async () => {
+  vi.mocked(fetchRadioBrowser).mockImplementation(async (_path, params) =>
+    params?.geo_distance === '300000'
+      ? [{ stationuuid: 'a', geo_distance: 212_400 }]
+      : [],
+  )
+
+  const stations = await searchStations(
+    { near: { latitude: -16.73, longitude: -43.86 }, sort: 'trending' },
+    PAGE,
+  )
+
+  expect(stations).toMatchObject([{ id: 'a', distanceKm: 212.4 }])
+  expect(vi.mocked(fetchRadioBrowser).mock.calls[0]?.[1]).toMatchObject({
+    geo_lat: '-16.73',
+    geo_long: '-43.86',
+    geo_distance: '100000',
+    order: 'clicktrend',
+  })
+})

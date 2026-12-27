@@ -1,3 +1,4 @@
+import { useTranslation } from '@/features/i18n/hooks/use-translation'
 import { useDefaultQueue } from '@/features/player/hooks/use-default-queue'
 import type { StationQuery } from '@/features/stations/api/search-stations'
 import { StationCard } from '@/features/stations/components/station-card'
@@ -12,6 +13,7 @@ const INITIAL_SKELETONS = 14
 const NEXT_PAGE_SKELETONS = 5
 
 export function StationResults({ query }: { query: StationQuery }) {
+  const { t } = useTranslation()
   const search = useStationSearch(query)
   const { stations, hasNextPage, isFetching, isError } = search
   useDefaultQueue(stations)
@@ -30,6 +32,7 @@ export function StationResults({ query }: { query: StationQuery }) {
             key={station.id}
             station={station}
             queue={stations}
+            distanceKm={station.distanceKm}
             featured={index === 0 && !query.name}
           />
         ))}
@@ -47,6 +50,7 @@ export function StationResults({ query }: { query: StationQuery }) {
         hasFailed={isError}
         hasMore={hasNextPage}
         total={stations.length}
+        emptyMessage={t(query.near ? 'noStationsNearby' : 'noStationsFound')}
         onRetry={() => (stations.length > 0 ? search.fetchNextPage() : search.refetch())}
       />
     </>

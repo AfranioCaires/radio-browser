@@ -183,4 +183,20 @@ export const de: Messages = {
   historyEmptyBody: 'Sender, die du hörst, erscheinen hier, die neuesten zuerst.',
   removeFromHistory: 'Aus dem Verlauf entfernen: {name}',
   playing: 'Läuft',
+  sortTrending: 'Im Trend',
+  trendingInBrazil: 'Im Trend in Brasilien',
+  nearMe: 'In meiner Nähe',
+  nearYou: 'In deiner Nähe',
+  nearbyTitle: 'Sender in deiner Nähe',
+  nearbyBody:
+    'Dein ungefährer Standort wird nur für diese Suche verwendet und nicht gespeichert.',
+  useMyLocation: 'Meinen Standort verwenden',
+  locationDeniedTitle: 'Kein Zugriff auf den Standort',
+  locationDeniedBody:
+    'Erlaube den Standort in den Website-Berechtigungen und versuche es erneut.',
+  locationFailedTitle: 'Standort nicht gefunden',
+  locationFailedBody: 'Prüfe, ob der Standort auf dem Gerät eingeschaltet ist.',
+  noStationsNearby: 'Kein Sender gibt an, in der Nähe zu sein.',
+  surpriseMe: 'Überrasch mich',
+  surpriseFailed: 'Es konnte kein Sender ausgewählt werden.',
 }

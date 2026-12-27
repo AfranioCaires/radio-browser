@@ -18,6 +18,7 @@ export const apiStationSchema = z.object({
   countrycode: text,
   state: text,
   bitrate: z.number().nullish(),
+  geo_distance: z.number().nullish(),
 })
 
 export type ApiStation = z.input<typeof apiStationSchema>
@@ -38,5 +39,8 @@ export function parseStation(input: unknown): Station {
     countryCode: station.countrycode.toUpperCase(),
     state: station.state,
     bitrate: station.bitrate ?? 0,
+    ...(typeof station.geo_distance === 'number' && {
+      distanceKm: station.geo_distance / 1000,
+    }),
   }
 }
