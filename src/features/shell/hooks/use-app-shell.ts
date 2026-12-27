@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { useFavoritesStore } from '@/features/favorites/stores/favorites-store'
 import { useHistoryRecorder } from '@/features/history/hooks/use-history-recorder'
 import { useHistoryStore } from '@/features/history/stores/history-store'
+import { useListenCount } from '@/features/player/hooks/use-listen-count'
 import { usePlayerPreferences } from '@/features/player/hooks/use-player-preferences'
 import { usePlayerStore } from '@/features/player/stores/player-store'
 import { useButtonHaptics } from '@/features/settings/hooks/use-button-haptics'
@@ -33,6 +34,7 @@ export function useAppShell() {
     useHistoryStore.getState().load()
   }, [])
   useHistoryRecorder()
+  useListenCount()
   usePlayerPreferences()
   useButtonHaptics()
   const { openSong } = useSongLookup(station)
