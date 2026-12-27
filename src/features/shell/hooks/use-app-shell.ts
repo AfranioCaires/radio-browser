@@ -10,9 +10,11 @@ import { useIsMobile } from '@/hooks/use-is-mobile'
 import { useMediaQuery } from '@/hooks/use-media-query'
 
 import { getPlayerLayout } from '../lib/player-layout'
+import { useAppLaunch } from './use-app-launch'
 import { useKeyboardShortcuts } from './use-keyboard-shortcuts'
 import { useNavigation } from './use-navigation'
 import { useServiceWorker } from './use-service-worker'
+import { useUpdateNotice } from './use-update-notice'
 
 const FITS_PANEL = '(min-width: 1100px)'
 
@@ -29,6 +31,8 @@ export function useAppShell() {
   const { openSong } = useSongLookup(station)
   useKeyboardShortcuts({ openSong, focusSearch, toggleSidebar })
   useServiceWorker()
+  useAppLaunch(focusSearch)
+  useUpdateNotice()
 
   return {
     station,

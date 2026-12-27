@@ -131,6 +131,8 @@ export const fr: Messages = {
   haptics: 'Vibrer en touchant les boutons',
   hapticsHint: 'Une impulsion très légère.',
   app: 'App',
+  newVersion: 'Une nouvelle version est prête',
+  update: 'Mettre à jour',
   installApp: 'Installer l’app',
   installAppHint: 'S’ouvre dans sa propre fenêtre, avec une icône à l’accueil.',
   yourStations: 'Vos radios',

@@ -13,6 +13,7 @@ import { PageScroller } from './page-scroller'
 import { SectionTitle } from './section-title'
 import { SheetHost } from './sheet-host'
 import { Sidebar } from './sidebar'
+import { StatusBarGlass } from './status-bar-glass'
 import { TabBar } from './tab-bar'
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -41,7 +42,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <PageScroller
         isBesidePanel={hasPanel}
         className={cn(
-          'min-h-dvh overflow-x-clip px-4 pt-4 pb-[calc(var(--dock)+16px)] transition-[padding] duration-300 ease-drawer motion-reduce:transition-none md:h-dvh md:overscroll-contain md:mask-b-from-[calc(100%-32px)] md:mask-b-to-[calc(100%-10px)] md:px-10 md:pt-8',
+          'min-h-dvh overflow-x-clip px-4 pt-[calc(16px+var(--safe-top))] pb-[calc(var(--dock)+16px)] transition-[padding] duration-300 ease-drawer motion-reduce:transition-none md:h-dvh md:overscroll-contain md:mask-b-from-[calc(100%-32px)] md:mask-b-to-[calc(100%-10px)] md:px-10 md:pt-8',
           isSidebarOpen && 'md:pl-[290px]',
           !isFloating && !isSidebarOpen && 'md:pt-20',
           hasPanel && 'md:pr-[392px]',
@@ -58,6 +59,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <TabBar hasPlayer={station !== null} />
       <NowPlaying station={station} />
       <SheetHost />
+      <StatusBarGlass />
       <Toaster />
     </div>
   )

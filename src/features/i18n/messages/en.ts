@@ -131,6 +131,8 @@ export const en: Messages = {
   haptics: 'Vibrate when tapping buttons',
   hapticsHint: 'A very light tap.',
   app: 'App',
+  newVersion: 'A new version is ready',
+  update: 'Update',
   installApp: 'Install the app',
   installAppHint: 'Opens in its own window, with a home screen icon.',
   yourStations: 'Your stations',

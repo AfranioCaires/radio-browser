@@ -28,15 +28,17 @@ export function NowPlaying({ station }: { station: Station | null }) {
         >
           <Drawer.Title className='sr-only'>{t('nowPlaying')}</Drawer.Title>
           {station && (
-            <div className='relative isolate grid h-full grid-rows-[64px_minmax(0,1fr)] bg-background text-foreground scheme-dark shadow-[0_48px_0_var(--background)]'>
+            <div className='relative isolate h-full bg-background pt-(--safe-top) text-foreground scheme-dark shadow-[0_48px_0_var(--background)]'>
               <StationBackdrop key={station.id} station={station} className='-z-10' />
-              <DragHandle />
-              <Drawer.Close asChild>
-                <IconButton label={t('close')} className='mx-3 mt-2.5 max-md:mt-4'>
-                  <ChevronDown />
-                </IconButton>
-              </Drawer.Close>
-              <NowPlayingContent station={station} />
+              <div className='relative grid h-full grid-rows-[64px_minmax(0,1fr)]'>
+                <DragHandle />
+                <Drawer.Close asChild>
+                  <IconButton label={t('close')} className='mx-3 mt-2.5 max-md:mt-4'>
+                    <ChevronDown />
+                  </IconButton>
+                </Drawer.Close>
+                <NowPlayingContent station={station} />
+              </div>
             </div>
           )}
           <div ref={setContainer} data-vaul-no-drag />

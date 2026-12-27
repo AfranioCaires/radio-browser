@@ -1,31 +1,9 @@
 import sharp from 'sharp'
 
 import { isFullBleed } from '@/features/stations/lib/is-full-bleed'
-import { openPublicUrl } from '@/server/open-public-url.server'
+import { downloadImage } from '@/server/download-image.server'
 
-const TIMEOUT_MS = 6_000
-const MAX_BYTES = 4_000_000
 const PLATE_BRIGHTNESS = 0.86
-
-async function download(url: string) {
-  const response = await openPublicUrl(url, {
-    headers: { 'User-Agent': 'RadioBrowser/1.0' },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  })
-
-  const chunks: Buffer[] = []
-  let size = 0
-  for await (const chunk of response) {
-    chunks.push(chunk as Buffer)
-    size += (chunk as Buffer).length
-    if (size > MAX_BYTES) {
-      response.destroy()
-      throw new Error('Image is too large')
-    }
-  }
-
-  return Buffer.concat(chunks)
-}
 
 function toDataUri(image: Buffer) {
   return `data:image/png;base64,${image.toString('base64')}`
@@ -33,7 +11,7 @@ function toDataUri(image: Buffer) {
 
 export async function loadShareArtwork(url: string) {
   try {
-    const source = await download(url)
+    const source = await downloadImage(url)
     const { width = 0, height = 0 } = await sharp(source).metadata()
     // One pipeline only keeps its last resize, so shrinking has to be a separate step.
     const thumbnail = await sharp(source)

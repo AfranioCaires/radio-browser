@@ -11,8 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FavoritesRouteImport } from './routes/favorites'
+import { Route as VersionRouteImport } from './routes/version'
 import { Route as OgCardIdRouteImport } from './routes/og.$cardId'
 import { Route as RStationIdRouteImport } from './routes/r.$stationId'
+import { Route as TintStationIdRouteImport } from './routes/tint.$stationId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const FavoritesRoute = FavoritesRouteImport.update({
   id: '/favorites',
   path: '/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VersionRoute = VersionRouteImport.update({
+  id: '/version',
+  path: '/version',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OgCardIdRoute = OgCardIdRouteImport.update({
@@ -34,39 +41,71 @@ const RStationIdRoute = RStationIdRouteImport.update({
   path: '/r/$stationId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TintStationIdRoute = TintStationIdRouteImport.update({
+  id: '/tint/$stationId',
+  path: '/tint/$stationId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/favorites': typeof FavoritesRoute
+  '/version': typeof VersionRoute
   '/og/$cardId': typeof OgCardIdRoute
   '/r/$stationId': typeof RStationIdRoute
+  '/tint/$stationId': typeof TintStationIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/favorites': typeof FavoritesRoute
+  '/version': typeof VersionRoute
   '/og/$cardId': typeof OgCardIdRoute
   '/r/$stationId': typeof RStationIdRoute
+  '/tint/$stationId': typeof TintStationIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/favorites': typeof FavoritesRoute
+  '/version': typeof VersionRoute
   '/og/$cardId': typeof OgCardIdRoute
   '/r/$stationId': typeof RStationIdRoute
+  '/tint/$stationId': typeof TintStationIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/favorites' | '/og/$cardId' | '/r/$stationId'
+  fullPaths:
+    | '/'
+    | '/favorites'
+    | '/version'
+    | '/og/$cardId'
+    | '/r/$stationId'
+    | '/tint/$stationId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/favorites' | '/og/$cardId' | '/r/$stationId'
-  id: '__root__' | '/' | '/favorites' | '/og/$cardId' | '/r/$stationId'
+  to:
+    | '/'
+    | '/favorites'
+    | '/version'
+    | '/og/$cardId'
+    | '/r/$stationId'
+    | '/tint/$stationId'
+  id:
+    | '__root__'
+    | '/'
+    | '/favorites'
+    | '/version'
+    | '/og/$cardId'
+    | '/r/$stationId'
+    | '/tint/$stationId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FavoritesRoute: typeof FavoritesRoute
+  VersionRoute: typeof VersionRoute
   OgCardIdRoute: typeof OgCardIdRoute
   RStationIdRoute: typeof RStationIdRoute
+  TintStationIdRoute: typeof TintStationIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -85,6 +124,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FavoritesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/version': {
+      id: '/version'
+      path: '/version'
+      fullPath: '/version'
+      preLoaderRoute: typeof VersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/og/$cardId': {
       id: '/og/$cardId'
       path: '/og/$cardId'
@@ -99,14 +145,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RStationIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tint/$stationId': {
+      id: '/tint/$stationId'
+      path: '/tint/$stationId'
+      fullPath: '/tint/$stationId'
+      preLoaderRoute: typeof TintStationIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FavoritesRoute: FavoritesRoute,
+  VersionRoute: VersionRoute,
   OgCardIdRoute: OgCardIdRoute,
   RStationIdRoute: RStationIdRoute,
+  TintStationIdRoute: TintStationIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

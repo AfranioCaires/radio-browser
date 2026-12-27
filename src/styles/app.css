@@ -32,6 +32,7 @@
     inset -1px -1px 0 light-dark(hsl(0 0% 100% / 0.55), hsl(0 0% 100% / 0.04));
   --floating-shadow: 0 24px 64px -16px light-dark(hsl(0 0% 0% / 0.28), hsl(0 0% 0% / 0.6));
 
+  --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --dock: calc(124px + var(--safe-bottom));
 }

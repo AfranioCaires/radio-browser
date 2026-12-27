@@ -20,7 +20,7 @@ export function NowPlayingContent({ station }: { station: Station }) {
         station={station}
         framed
         className={cn(
-          'mx-auto w-[min(100%,calc(100dvh-440px))] rounded-[20px] text-[88px] shadow-floating transition-opacity duration-200',
+          'mx-auto w-[min(100%,calc(100dvh-440px-var(--safe-top)))] rounded-[20px] text-[88px] shadow-floating transition-opacity duration-200',
           hasFailed && 'opacity-45',
         )}
       />

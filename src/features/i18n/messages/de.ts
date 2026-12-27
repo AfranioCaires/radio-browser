@@ -133,6 +133,8 @@ export const de: Messages = {
   haptics: 'Beim Tippen vibrieren',
   hapticsHint: 'Ein ganz leichter Impuls.',
   app: 'App',
+  newVersion: 'Eine neue Version ist da',
+  update: 'Aktualisieren',
   installApp: 'App installieren',
   installAppHint: 'Öffnet in eigenem Fenster, mit Symbol auf dem Startbildschirm.',
   yourStations: 'Deine Sender',

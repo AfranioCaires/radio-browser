@@ -130,6 +130,8 @@ export const ptBR = {
   haptics: 'Vibrar ao tocar nos botões',
   hapticsHint: 'Um toque bem leve.',
   app: 'App',
+  newVersion: 'Tem uma versão nova',
+  update: 'Atualizar',
   installApp: 'Instalar o app',
   installAppHint: 'Abre em janela própria, com ícone na tela inicial.',
   yourStations: 'Suas rádios',

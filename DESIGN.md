@@ -75,6 +75,8 @@ Celular (390 px) e computador (1280 px). WCAG AA. Tema claro, escuro e do sistem
 - 2026-12-27 — O brilho da rádio cobre a janela inteira no desktop, fraco embaixo: sem cor atrás, o vidro vira cinza.
 - 2026-12-26 — Navegação flutuante e player ao lado são opções em Configurações, só no computador. Abaixo de 1100 px o player volta para baixo — pedido do autor.
 - 2026-12-26 — O ícone de música fica desativado, com dica, quando a rádio não informa — abrir uma janela só para dizer "não" incomoda.
+- 2026-12-27 — Os drawers usam o Vaul, não a Base UI — escolha do autor, que já o usava e confia no gesto.
+- 2026-12-27 — A barra de status do Android recebe a cor do topo da página e some junto com o brilho ao rolar; quando o navegador deixar a página passar por trás dela, entra um vidro no lugar — o autor não gostou da faixa preta.
 
 ## Open questions
 - Tudo que está marcado (assumed).

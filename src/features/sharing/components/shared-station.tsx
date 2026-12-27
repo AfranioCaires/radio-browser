@@ -18,7 +18,7 @@ export function SharedStation({ station }: { station: Station }) {
   const { listen } = useSharedStation(station)
 
   return (
-    <div className='fixed inset-0 isolate z-30 grid grid-rows-[64px_minmax(0,1fr)] overflow-hidden bg-background text-foreground scheme-dark'>
+    <div className='fixed inset-0 isolate z-30 grid grid-rows-[64px_minmax(0,1fr)] overflow-hidden bg-background pt-(--safe-top) text-foreground scheme-dark'>
       <StationBackdrop station={station} className='-z-10' />
       <IconButton
         label={t('close')}
@@ -33,7 +33,7 @@ export function SharedStation({ station }: { station: Station }) {
         <StationArtwork
           station={station}
           framed
-          className='mx-auto w-[min(100%,calc(100dvh-400px))] rounded-[20px] text-[88px] shadow-floating'
+          className='mx-auto w-[min(100%,calc(100dvh-400px-var(--safe-top)))] rounded-[20px] text-[88px] shadow-floating'
         />
         <h1
           dir='auto'
