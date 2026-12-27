@@ -93,6 +93,8 @@ Celular (390 px) e computador (1280 px). WCAG AA. Tema claro, escuro e do sistem
 - 2026-12-27 — As músicas achadas (até 100) ficam em Recentes, ao lado das rádios.
 - 2026-12-27 — A luz dos botões vem só do topo também no tema claro: igual dos dois lados, virava um contorno branco.
 - 2026-12-27 — Engrenagem, sortear e a busca do celular ganham vidro com luz no topo, como os filtros. O X de toda janela fica num círculo cinza, sem luz, porque a janela é sólida. Corações da lista continuam sem fundo.
+- 2026-12-27 — Linhas da lista e a parte selecionada do seletor são transparentes e pegam a cor da rádio, como o `separator` da Apple. O seletor não tem luz no topo: a Apple não usa vidro em cima do conteúdo.
+- 2026-12-27 — Músicas achadas se apagam como as rádios: deslizando no celular, pelo X no computador.
 
 ## Open questions
 - Tudo que está marcado (assumed).
