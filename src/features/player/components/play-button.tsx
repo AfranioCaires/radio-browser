@@ -23,14 +23,22 @@ export function PlayButton({ large = false }: { large?: boolean }) {
       onClick={toggle}
       className={cn(
         'relative grid size-11 shrink-0 pressable place-items-center rounded-full bg-primary text-primary-foreground',
-        large && 'size-16',
+        large && 'size-16 phone:size-19',
       )}
     >
       <PauseIcon
-        className={cn(ICON, large ? 'size-[26px]' : 'size-5', !isActive && HIDDEN_ICON)}
+        className={cn(
+          ICON,
+          large ? 'size-[26px] phone:size-8' : 'size-5',
+          !isActive && HIDDEN_ICON,
+        )}
       />
       <PlayIcon
-        className={cn(ICON, large ? 'size-[26px]' : 'size-5', isActive && HIDDEN_ICON)}
+        className={cn(
+          ICON,
+          large ? 'size-[26px] phone:size-8' : 'size-5',
+          isActive && HIDDEN_ICON,
+        )}
       />
       <span
         aria-hidden

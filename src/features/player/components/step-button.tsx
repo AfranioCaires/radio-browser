@@ -22,12 +22,13 @@ export function StepButton({ direction, large = false }: StepButtonProps) {
     <IconButton
       label={direction === 1 ? t('nextStation') : t('previousStation')}
       disabled={!canStep}
+      className={cn(large && 'phone:size-16')}
       onClick={(event) => {
         nudge(event, direction)
         step(direction)
       }}
     >
-      <Icon className={cn('size-6!', large && 'size-8!')} />
+      <Icon className={cn('size-6!', large && 'size-8! phone:size-9!')} />
     </IconButton>
   )
 }

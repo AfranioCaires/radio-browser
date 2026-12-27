@@ -54,6 +54,9 @@
   }
 }
 
+/* A phone has its own volume buttons. A narrow window on a computer does not. */
+@custom-variant phone (@media (pointer: coarse) and (width < 701px));
+
 @theme inline {
   --breakpoint-*: initial;
   --breakpoint-md: 701px;

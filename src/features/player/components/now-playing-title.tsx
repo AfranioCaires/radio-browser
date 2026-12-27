@@ -10,7 +10,7 @@ export function NowPlayingTitle({ station }: { station: Station }) {
   const { label, isSettled } = usePlayerStatus()
 
   return (
-    <div className='mt-6 mb-5 flex items-center'>
+    <div className='mt-6 mb-5 flex items-center phone:mt-7 phone:mb-6.5'>
       <div className='min-w-0 flex-1'>
         <h2
           dir='auto'

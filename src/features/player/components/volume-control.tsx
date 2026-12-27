@@ -18,7 +18,7 @@ export function VolumeControl({ large = false }: { large?: boolean }) {
   const QuietIcon = volume.isMuted ? SpeakerMutedIcon : AudibleIcon
 
   return (
-    <div className={cn('flex items-center text-soft', large && '-mx-3')}>
+    <div className={cn('flex items-center text-soft', large && '-mx-3 phone:hidden')}>
       <IconButton
         label={volume.isMuted ? t('unmute') : t('mute')}
         onClick={volume.toggleMute}

@@ -5,6 +5,7 @@ import { useHistoryRecorder } from '@/features/history/hooks/use-history-recorde
 import { useHistoryStore } from '@/features/history/stores/history-store'
 import { useListenCount } from '@/features/player/hooks/use-listen-count'
 import { useOffAirSwitch } from '@/features/player/hooks/use-off-air-switch'
+import { usePhoneVolume } from '@/features/player/hooks/use-phone-volume'
 import { usePlayerPreferences } from '@/features/player/hooks/use-player-preferences'
 import { usePlayerStore } from '@/features/player/stores/player-store'
 import { useButtonHaptics } from '@/features/settings/hooks/use-button-haptics'
@@ -40,6 +41,7 @@ export function useAppShell() {
   useListenCount()
   useOffAirSwitch()
   usePlayerPreferences()
+  usePhoneVolume()
   useButtonHaptics()
   const { openSong } = useSongLookup(station)
   useKeyboardShortcuts({ openSong, focusSearch, toggleSidebar })
