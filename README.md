@@ -1,136 +1,89 @@
-# Radio Browser
+<p align="center">
+  <a href="https://radio.afran.io">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner-dark.svg">
+      <img src="assets/readme/banner-light.svg" width="100%" alt="Radio Browser: live radio from all over the world, on the desktop and on your phone">
+    </picture>
+  </a>
+</p>
 
-## Sobre o Projeto
+<p align="center">
+  <a href="https://radio.afran.io">Open the app</a> ·
+  <a href="DESIGN.md">Design notes</a> ·
+  <a href="https://www.radio-browser.info/">Station directory</a>
+</p>
 
-Uma aplicação web para descobrir e gerenciar estações de rádio online, permitindo aos usuários explorar uma vasta coleção de rádios de todo o mundo.
+Radio Browser is a web app to find, play and keep live radio stations. It runs in the browser, installs as an app, and
+takes its colours from the station you are listening to.
 
-## Deploy
+- [Highlights](#highlights)
+- [Run it](#run-it)
+- [How the code is organized](#how-the-code-is-organized)
+- [Where the data comes from](#where-the-data-comes-from)
 
-Acesse a aplicação em produção: [Radio Browser App](https://radio-browser-app.vercel.app)
+![Discover on the desktop](assets/readme/desktop.png)
 
-## Casos de Uso
+## Highlights
 
-- Usuários podem pesquisar rádios por nome, país ou idioma
-- Usuários podem adicionar rádios aos favoritos
-- Usuários podem visualizar sua lista de rádios favoritas
-- Usuários podem remover rádios da lista de favoritos
-- Usuários podem editar informações das rádios favoritas
-- Usuários podem reproduzir as rádios diretamente na aplicação
-- Usuários podem controlar o volume da reprodução
-- Usuários podem alternar entre tema claro e escuro
+| | |
+|---|---|
+| **Discover** | Search by name, country and genre, with infinite scrolling |
+| **Listening** | Sound fades in and out, and a dropped station reconnects on its own |
+| **Favorites** | Save, edit, import and export stations |
+| **Sharing** | Every station has a link with its own preview image |
+| **What's playing** | Shows the current song when the station reports it |
+| **Sleep timer** | Turns the radio off after 15, 30 or 60 minutes |
+| **Your layout** | Sidebar or floating navigation, with the player at the bottom or on the side |
+| **Keyboard** | Play, skip, search, save and share without the mouse; press `?` for the list |
+| **Languages** | English, Portuguese, Spanish, French and German |
 
-## Screenshots
+<p align="center">
+  <img src="assets/readme/mobile.png" width="280" alt="Discover on a phone">
+  &nbsp;&nbsp;
+  <img src="assets/readme/now-playing.png" width="280" alt="Now playing on a phone">
+</p>
 
-### Desktop
-![Preview Desktop 1](assets/preivew-home-desktop.png)
-![Preview Desktop 2](assets/preivew-edit-desktop.png)
-![Preview Desktop 3](assets/preview-adv-search-desktop.png)
+## Run it
 
-### Mobile
-![Preview Mobile 1](assets/preivew-edit-mobile.png)
-![Preview Mobile 2](assets/preview-search-mobie.png)
-![Preview Mobile 3](assets/preview-adv-search-mobie.png)
-![Preview Mobile 4](assets/preview-search-mobie.png)
+You need Node.js 22.12 or newer.
 
-## Tecnologias Utilizadas
-
-### Core
-- React 19
-- TypeScript 6
-- Vite 8
-- TailwindCSS v4
-
-### UI
-- Radix UI
-- Shadcn/ui
-- Lucide Icons
-- Sonner (toasts)
-- Vaul (drawers)
-
-### Testes
-- Vitest
-- Testing Library
-
-### Outros
-- Husky (git hooks)
-- ESLint
-- Docker
-
-## Como Executar
-
-### Pré-requisitos
-- Node.js 20+
-- npm ou yarn
-
-### Configuração do Ambiente
-
-1. Clone o repositório:
-```bash
-git clone https://github.com/afraniocaires/radio-browser.git
-```
-
-2. Instale as dependências:
-```bash
+```sh
+git clone https://github.com/AfranioCaires/radio-browser.git
 cd radio-browser
 npm install
-```
-
-3. Configure as variáveis de ambiente:
-```bash
-cp .env.example .env
-```
-
-Nota: Como utilizamos uma API pública, não é necessário configurar nenhuma variável adicional. O arquivo .env.example já contém todas as configurações necessárias.
-
-### Executando o Projeto
-
-Desenvolvimento:
-```bash
 npm run dev
 ```
 
-Build de produção:
-```bash
-npm run build
-npm run preview
-```
+The app opens at `http://localhost:5173` and uses the public API. To use another server, copy `.env.example` to `.env`
+and change `VITE_RADIO_CLIENT_URL`.
 
-Testes:
-```bash
-npm run test
-```
+| Command | What it does |
+|---|---|
+| `npm run build` | Builds for production |
+| `npm run start` | Serves the production build |
+| `npm run check` | Checks formatting, lint and types |
+| `npm run test:run` | Runs the tests once |
 
-### Docker
+With Docker, `docker compose up --build` serves the app at `http://localhost`.
 
-Para executar com Docker:
-```bash
-docker build -t radio-browser .
-docker run -p 80:80 radio-browser
-```
+## How the code is organized
 
-## Estrutura do Projeto
+The code is split by feature, with one component per file. Logic lives in hooks, and tests sit next to what they test.
 
-- /src
-  - /components - Componentes React reutilizáveis
-    - /ui - Componentes primitivos de interface (botões, inputs, selects)
-  - /contexts - Contextos React para gerenciamento de estado
-  - /hooks - Hooks personalizados
-  - /interfaces - Tipos TypeScript
-  - /services - Serviços e integrações com APIs
-  - /lib - Utilitários e funções auxiliares
+| Folder | What is in it |
+|---|---|
+| `src/routes` | Pages and server routes, including the preview images |
+| `src/features` | `discover`, `favorites`, `i18n`, `player`, `settings`, `sharing`, `shell`, `songs` and `stations` |
+| `src/components` | Icons and interface pieces with no business rules |
+| `src/server` | Code that only runs on the server |
 
-## API
+Built with [TanStack Start](https://tanstack.com/start), React, TypeScript, Tailwind CSS, [Base UI](https://base-ui.com),
+Zustand and Zod. Tested with Vitest, linted and formatted with Oxlint and Oxfmt.
 
-O projeto utiliza a API pública do Radio Browser:
-- Base URL: https://de1.api.radio-browser.info
-- Documentação: [Radio Browser API](https://api.radio-browser.info/)
+## Where the data comes from
 
-## Testes
-
-O projeto inclui testes unitários e de integração utilizando Vitest e Testing Library. Os testes podem ser executados com:
-
-```bash
-npm run test
-```
+- Stations come from the community directory at [radio-browser.info](https://www.radio-browser.info/).
+- Song names come from the stream itself, and not every station sends them.
+- Only stations with a secure address (`https`) are listed, because browsers block the others.
 
 > This is a challenge by [Coodesh](https://coodesh.com/)
