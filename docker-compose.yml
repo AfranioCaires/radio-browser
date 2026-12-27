@@ -1,13 +1,5 @@
 services:
   web:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    build: .
     ports:
-      - "80:80"
-    networks:
-      - app-network
-
-networks:
-  app-network:
-    driver: bridge
+      - '80:3000'
