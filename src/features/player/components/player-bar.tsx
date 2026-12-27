@@ -23,7 +23,7 @@ export function PlayerBar({ station, className }: PlayerBarProps) {
     <section
       aria-label={t('player')}
       className={cn(
-        '@container glass-surface transition-[left,translate] duration-300 ease-drawer motion-reduce:transition-none md:h-16 md:rounded-panel starting:translate-y-full',
+        '@container glass-surface transition-[left,translate] duration-300 ease-drawer motion-reduce:transition-none max-md:glass-dock md:h-16 md:rounded-panel starting:translate-y-full',
         className,
       )}
     >

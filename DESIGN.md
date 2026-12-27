@@ -83,6 +83,8 @@ Celular (390 px) e computador (1280 px). WCAG AA. Tema claro, escuro e do sistem
 - 2026-12-27 — Rádios repetidas viram um cartão, com escolha de qualidade no player. Só junta com nome, país, estado e site iguais — o nome sozinho misturaria rádios diferentes.
 - 2026-12-27 — Ouvidas recentemente: entra após 10 s tocando, uma vez por rádio, até 100, só no aparelho. No celular arrasta para remover, com lixeira redonda; no computador, "x" no lugar do horário — aprovado pelo autor.
 - 2026-12-27 — O voltar do Android fecha a gaveta de cima, uma por vez — pedido do autor.
+- 2026-12-27 — No celular, o player escurece e satura o que passa atrás, e o brilho da rádio fica parado na tela inteira — o autor achou o desfoque do celular fraco: capas brancas deixavam a barra cinza.
+- 2026-12-27 — O catálogo tem dois servidores: se um falha, o app passa para o outro. Cada rádio que começa a tocar conta uma vez no catálogo.
 
 ## Open questions
 - Tudo que está marcado (assumed).

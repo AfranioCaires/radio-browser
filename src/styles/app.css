@@ -20,6 +20,8 @@
   --glass-hover: light-dark(hsl(0 0% 0% / 0.12), hsl(0 0% 100% / 0.16));
   --soft: light-dark(hsl(0 0% 0% / 0.66), hsl(0 0% 100% / 0.8));
   --bar: light-dark(hsl(0 0% 100% / 0.5), hsl(0 0% 11% / 0.5));
+  --dock-fill: light-dark(hsl(0 0% 100% / 0.5), hsl(0 0% 8% / 0.3));
+  --dock-brightness: 0.5;
   --menu: light-dark(hsl(0 0% 100% / 0.7), hsl(0 0% 6% / 0.68));
   --rail: light-dark(hsl(0 0% 0% / 0.18), hsl(0 0% 100% / 0.24));
   --scrim: light-dark(hsl(0 0% 0% / 0.36), hsl(0 0% 0% / 0.6));
@@ -40,10 +42,15 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
+  --dock-brightness: 1.12;
 }
 
 :root[data-theme='auto'] {
   color-scheme: light dark;
+
+  @media (prefers-color-scheme: light) {
+    --dock-brightness: 1.12;
+  }
 }
 
 @theme inline {
@@ -163,10 +170,12 @@
   --glass-fill: var(--bar);
   --glass-frost: 48px;
   --glass-saturation: 1.1;
+  --glass-brightness: 1;
   --glass-shadow: 0 0 6px hsl(0 0% 0% / 0.05);
 
   background-color: var(--glass-fill);
-  backdrop-filter: blur(var(--glass-frost)) saturate(var(--glass-saturation));
+  backdrop-filter: blur(var(--glass-frost)) saturate(var(--glass-saturation))
+    brightness(var(--glass-brightness));
   box-shadow: var(--rim), var(--glass-shadow);
 }
 
@@ -174,6 +183,13 @@
   --glass-fill: var(--menu);
   --glass-frost: 36px;
   --glass-shadow: 0 12px 36px -12px light-dark(hsl(0 0% 0% / 0.18), hsl(0 0% 0% / 0.4));
+}
+
+/* On a phone the covers scroll right behind the player, and the white ones turned it grey. */
+@utility glass-dock {
+  --glass-fill: var(--dock-fill);
+  --glass-saturation: 1.8;
+  --glass-brightness: var(--dock-brightness);
 }
 
 @utility glass-panel {
@@ -253,6 +269,7 @@
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   :root {
     --bar: var(--surface);
+    --dock-fill: var(--surface);
     --menu: var(--surface);
     --sidebar: var(--panel);
     --muted-foreground: var(--foreground);

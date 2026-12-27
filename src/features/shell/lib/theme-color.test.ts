@@ -11,7 +11,3 @@ it('shades the station colour like the page does', () => {
   expect(getThemeColor('dark', [200, 100, 0])).toBe('#4c2600')
   expect(getThemeColor('light', [200, 100, 0])).toBe('#eed0b1')
 })
-
-it('fades to the page background', () => {
-  expect(getThemeColor('dark', [200, 100, 0], 0)).toBe('#0a0a0a')
-})

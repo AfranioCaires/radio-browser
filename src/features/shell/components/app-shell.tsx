@@ -35,7 +35,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <StationBackdrop
           key={station.id}
           station={station}
-          className='-z-10 h-[420px] mask-b-from-0% md:h-full md:mask-[linear-gradient(#000,rgb(0_0_0/0.3)_420px)]'
+          className='fixed -z-10 mask-[linear-gradient(#000,rgb(0_0_0/0.35)_420px)] md:absolute md:mask-[linear-gradient(#000,rgb(0_0_0/0.3)_420px)]'
         />
       )}
       {!isFloating && <Sidebar />}

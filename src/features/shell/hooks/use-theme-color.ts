@@ -5,7 +5,6 @@ import { useIsMobile } from '@/hooks/use-is-mobile'
 
 import { getThemeColor, type Scheme } from '../lib/theme-color'
 import { useOverlayStore } from '../stores/overlay-store'
-import { useGlowStrength } from './use-glow-strength'
 
 export function useThemeColor() {
   const { theme } = useSettings().settings
@@ -13,13 +12,12 @@ export function useThemeColor() {
   const station = usePlayerStore((state) => state.station)
   const isPlayerOpen = useOverlayStore((state) => state.isNowPlayingOpen)
   const tint = useStationTint(isMobile ? station : null)
-  const glowStrength = useGlowStrength()
 
   const getColor = (system: Scheme) => {
-    // The open player is always dark and its glow does not scroll away.
+    // The open player is always dark.
     if (isPlayerOpen && station) return getThemeColor('dark', tint)
 
-    return getThemeColor(theme === 'auto' ? system : theme, tint, glowStrength)
+    return getThemeColor(theme === 'auto' ? system : theme, tint)
   }
 
   return { light: getColor('light'), dark: getColor('dark') }

@@ -9,14 +9,13 @@ const SCHEMES = {
   dark: { background: 10, shade: 0, shadeOpacity: 0.58 },
 }
 
-export function getThemeColor(scheme: Scheme, tint: Rgb | null, strength = 1) {
+export function getThemeColor(scheme: Scheme, tint: Rgb | null) {
   const { background, shade, shadeOpacity } = SCHEMES[scheme]
-  const channels = (tint ?? [background, background, background]).map((channel) => {
+  const getLitChannel = (channel: number) => {
     const cover = channel * COVER_OPACITY + background * (1 - COVER_OPACITY)
-    const lit = cover * (1 - shadeOpacity) + shade * shadeOpacity
-    const visible = tint ? strength : 0
-    return Math.round(lit * visible + background * (1 - visible))
-  })
+    return Math.round(cover * (1 - shadeOpacity) + shade * shadeOpacity)
+  }
+  const channels = tint?.map(getLitChannel) ?? [background, background, background]
 
   return `#${channels.map((channel) => channel.toString(16).padStart(2, '0')).join('')}`
 }
