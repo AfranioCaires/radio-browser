@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
 
 import { createTranslate } from '@/features/i18n/lib/translate'
+import type { StationQuery } from '@/features/stations/api/search-stations'
 
 import { discoverSearchSchema } from './discover-search'
 import { getDiscoverTitle } from './discover-title'
@@ -11,10 +12,15 @@ it('ignores filters that do not exist instead of breaking the page', () => {
   ).toEqual({ q: 'jazz' })
 })
 
-it.each([
+it.each<[StationQuery, string]>([
   [{ country: 'BR' }, 'Mais ouvidas no Brasil'],
   [{ name: 'pan', country: 'BR' }, 'Resultados para “pan”'],
-  [{ country: 'PT', genre: 'jazz' }, 'Mais ouvidas · Jazz · Portugal'],
+  [{ country: 'PT', genre: 'jazz' }, 'Jazz · Portugal'],
+  [
+    { country: 'BR', state: 'Minas Gerais', genre: 'samba' },
+    'Samba e pagode · Minas Gerais',
+  ],
+  [{ language: 'ja', sort: 'votes' }, 'Mais votadas · Japonês'],
   [{}, 'Mais ouvidas'],
 ])('names the list for %j', (query, title) => {
   expect(getDiscoverTitle(query, createTranslate('pt-BR'), 'pt-BR')).toBe(title)

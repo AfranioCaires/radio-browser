@@ -5,6 +5,7 @@ import {
   searchStations,
   type StationQuery,
 } from '@/features/stations/api/search-stations'
+import { groupVersions } from '@/features/stations/lib/group-versions'
 
 const PAGE_SIZE = 30
 
@@ -21,11 +22,12 @@ export function useStationSearch(query: StationQuery) {
 
   // Popularity changes while people scroll, so a station can show up on two pages.
   const stations = useMemo(
-    () => [
-      ...new Map(
-        search.data?.pages.flat().map((station) => [station.id, station]),
-      ).values(),
-    ],
+    () =>
+      groupVersions([
+        ...new Map(
+          search.data?.pages.flat().map((station) => [station.id, station]),
+        ).values(),
+      ]),
     [search.data],
   )
 

@@ -16,6 +16,7 @@ export interface OptionPickerProps {
   onChange: (value: string) => void
   trigger: ReactElement
   search?: { label: string; emptyMessage: string }
+  side?: 'bottom' | 'inline-end'
 }
 
 export function OptionPicker({
@@ -25,12 +26,19 @@ export function OptionPicker({
   onChange,
   trigger,
   search,
+  side,
 }: OptionPickerProps) {
   const { isOpen, setIsOpen, choose } = useOptionPicker(onChange)
   const Surface = useIsMobile() ? OptionPickerDrawer : OptionPickerPopover
 
   return (
-    <Surface title={title} trigger={trigger} open={isOpen} onOpenChange={setIsOpen}>
+    <Surface
+      title={title}
+      trigger={trigger}
+      open={isOpen}
+      onOpenChange={setIsOpen}
+      side={side}
+    >
       {search ? (
         <SearchableOptionList
           options={options}

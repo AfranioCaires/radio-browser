@@ -1,7 +1,9 @@
 import { Combobox } from '@base-ui/react/combobox'
 import { Search } from 'lucide-react'
+import { Fragment } from 'react'
 
 import type { Option } from './option'
+import { OptionHeading } from './option-heading'
 import { OptionRow } from './option-row'
 import { optionItemStyles, optionListStyles } from './option-styles'
 import { useOptionSearch } from './use-option-search'
@@ -50,10 +52,13 @@ export function SearchableOptionList({
         {emptyMessage}
       </Combobox.Empty>
       <Combobox.List className={optionListStyles}>
-        {(option: Option) => (
-          <Combobox.Item key={option.value} value={option} className={optionItemStyles}>
-            <OptionRow option={option} isSelected={option.value === value} />
-          </Combobox.Item>
+        {(option: Option, index: number) => (
+          <Fragment key={option.value}>
+            <OptionHeading options={matches} index={index} />
+            <Combobox.Item value={option} className={optionItemStyles}>
+              <OptionRow option={option} isSelected={option.value === value} />
+            </Combobox.Item>
+          </Fragment>
         )}
       </Combobox.List>
     </Combobox.Root>

@@ -6,4 +6,5 @@ export interface OptionPickerSurfaceProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   children: ReactNode
+  side?: 'bottom' | 'inline-end'
 }

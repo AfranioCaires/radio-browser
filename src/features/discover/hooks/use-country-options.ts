@@ -1,20 +1,15 @@
-import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
 
 import { useTranslation } from '@/features/i18n/hooks/use-translation'
 import { getRegionName } from '@/features/i18n/lib/region-name'
-import { getCountryTotals } from '@/features/stations/api/get-country-totals'
 
 import { ANY_COUNTRY } from '../lib/discover-search'
 import { orderCountries } from '../lib/order-countries'
+import { useCountries } from './use-countries'
 
 export function useCountryOptions(selected: string) {
   const { t, locale } = useTranslation()
-  const { data: countries } = useQuery({
-    queryKey: ['countries'],
-    queryFn: ({ signal }) => getCountryTotals(signal),
-    staleTime: Infinity,
-  })
+  const countries = useCountries()
 
   return useMemo(() => {
     const known =

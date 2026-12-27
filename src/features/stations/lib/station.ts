@@ -10,6 +10,10 @@ export const stationSchema = z.object({
   countryCode: z.string().catch(''),
   state: z.string().catch(''),
   bitrate: z.number().catch(0),
+  versions: z
+    .array(z.object({ bitrate: z.number(), streamUrl: z.string() }))
+    .optional()
+    .catch(undefined),
 })
 
 export type Station = z.infer<typeof stationSchema>

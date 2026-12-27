@@ -10,7 +10,9 @@ import { useStationSearch } from './use-station-search'
 vi.mock('@/features/stations/api/search-stations')
 
 const createPage = (from: number, size: number) =>
-  Array.from({ length: size }, (_, index) => createStation({ id: `${from + index}` }))
+  Array.from({ length: size }, (_, index) =>
+    createStation({ id: `${from + index}`, name: `${from + index}` }),
+  )
 
 it('loads page after page, without repeating stations, until the end', async () => {
   vi.mocked(searchStations)

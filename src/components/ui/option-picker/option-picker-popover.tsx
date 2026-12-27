@@ -9,6 +9,7 @@ export function OptionPickerPopover({
   open,
   onOpenChange,
   children,
+  side = 'bottom',
 }: OptionPickerSurfaceProps) {
   const container = useOverlayContainer((state) => state.container)
 
@@ -17,6 +18,7 @@ export function OptionPickerPopover({
       <Popover.Trigger render={trigger} />
       <Popover.Portal container={container ?? undefined}>
         <Popover.Positioner
+          side={side}
           align='start'
           sideOffset={8}
           collisionPadding={8}
