@@ -16,7 +16,7 @@ export function TabBar({ hasPlayer }: { hasPlayer: boolean }) {
       aria-label={t('sections')}
       className={cn(
         'fixed inset-x-0 bottom-0 z-20 flex h-[calc(60px+var(--safe-bottom))] pb-(--safe-bottom) md:hidden',
-        !hasPlayer && 'glass-surface',
+        !hasPlayer && 'glass-surface glass-flush',
       )}
     >
       {SECTIONS.map(({ to, label, Icon }) => (

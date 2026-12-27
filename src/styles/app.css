@@ -165,12 +165,13 @@
   --glass-frost: 48px;
   --glass-saturation: 1.1;
   --glass-brightness: 1;
+  --glass-rim: var(--rim);
   --glass-shadow: 0 0 6px hsl(0 0% 0% / 0.05);
 
   background-color: var(--glass-fill);
   backdrop-filter: blur(var(--glass-frost)) saturate(var(--glass-saturation))
     brightness(var(--glass-brightness));
-  box-shadow: var(--rim), var(--glass-shadow);
+  box-shadow: var(--glass-rim), var(--glass-shadow);
 }
 
 @utility glass-menu {
@@ -184,6 +185,11 @@
   --glass-fill: var(--dock-fill);
   --glass-saturation: 1.8;
   --glass-brightness: var(--dock-brightness);
+}
+
+/* Against the edges of the screen the side light shows up as a stray line. */
+@utility glass-flush {
+  --glass-rim: inset 0 1px 0 light-dark(hsl(0 0% 100% / 0.95), hsl(0 0% 100% / 0.12));
 }
 
 @utility glass-panel {
