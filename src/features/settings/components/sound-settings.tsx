@@ -32,6 +32,12 @@ export function SoundSettings() {
         onChange={(reconnect) => updateSettings({ reconnect })}
       />
       <SettingsSwitch
+        label={t('switchWhenOffAir')}
+        hint={t('switchWhenOffAirHint')}
+        checked={settings.switchWhenOffAir}
+        onChange={(switchWhenOffAir) => updateSettings({ switchWhenOffAir })}
+      />
+      <SettingsSwitch
         label={t('rememberStation')}
         hint={t('rememberStationHint')}
         checked={settings.rememberStation}

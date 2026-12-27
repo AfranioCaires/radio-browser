@@ -19,6 +19,7 @@ export const settingsSchema = z.object({
     .catch('BR'),
   fadeSound: z.boolean().catch(true),
   reconnect: z.boolean().catch(true),
+  switchWhenOffAir: z.boolean().catch(true),
   rememberStation: z.boolean().catch(true),
   haptics: z.boolean().catch(true),
   navigation: z.enum(NAVIGATIONS).catch('sidebar'),
