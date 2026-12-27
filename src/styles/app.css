@@ -33,6 +33,10 @@
   --rim:
     inset 1px 1px 0 light-dark(hsl(0 0% 100% / 0.95), hsl(0 0% 100% / 0.12)),
     inset -1px -1px 0 light-dark(hsl(0 0% 100% / 0.55), hsl(0 0% 100% / 0.04));
+  /* On a light page an even rim reads as a white outline, so only the top keeps the light. */
+  --button-rim:
+    inset 1px 1px 0 light-dark(hsl(0 0% 100% / 0.95), hsl(0 0% 100% / 0.12)),
+    inset -1px -1px 0 light-dark(hsl(0 0% 100% / 0.12), hsl(0 0% 100% / 0.04));
   --floating-shadow: 0 24px 64px -16px light-dark(hsl(0 0% 0% / 0.28), hsl(0 0% 0% / 0.6));
 
   --safe-top: env(safe-area-inset-top, 0px);
@@ -95,7 +99,7 @@
 
   --shadow-floating: var(--floating-shadow);
   --radius-panel: 18px;
-  --shadow-rim: var(--rim);
+  --shadow-rim: var(--button-rim);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -114,7 +118,6 @@
 
   --animate-bars: bars 0.9s ease-in-out infinite;
   --animate-breathe: breathe 1.4s ease-in-out infinite;
-  --animate-ripple: ripple 2.4s var(--ease-out) infinite;
 
   @keyframes bars {
     0%,
@@ -129,17 +132,6 @@
   @keyframes breathe {
     50% {
       opacity: 0.5;
-    }
-  }
-
-  @keyframes ripple {
-    from {
-      opacity: 0.6;
-      transform: none;
-    }
-    to {
-      opacity: 0;
-      transform: scale(1.75);
     }
   }
 }

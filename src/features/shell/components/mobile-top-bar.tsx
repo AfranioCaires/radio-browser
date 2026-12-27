@@ -11,9 +11,13 @@ export function MobileTopBar() {
   const openSheet = useOverlayStore((state) => state.openSheet)
 
   return (
-    <div className='-mr-2.5 mb-5 flex gap-1 md:hidden'>
-      <SearchField className='h-11 min-w-0 flex-1' />
-      <IconButton label={t('settings')} onClick={() => openSheet({ type: 'settings' })}>
+    <div className='mb-5 flex gap-2.5 md:hidden'>
+      <SearchField className='h-11 min-w-0 flex-1 shadow-rim' />
+      <IconButton
+        label={t('settings')}
+        onClick={() => openSheet({ type: 'settings' })}
+        className='bg-glass shadow-rim hover:bg-glass-hover'
+      >
         <Settings />
       </IconButton>
     </div>
