@@ -7,9 +7,16 @@ interface ShareCardProps {
   subtitle?: string
   background: { image?: string; color: string }
   children?: ReactNode
+  wall?: ReactNode
 }
 
-export function ShareCard({ title, subtitle, background, children }: ShareCardProps) {
+export function ShareCard({
+  title,
+  subtitle,
+  background,
+  children,
+  wall,
+}: ShareCardProps) {
   return (
     <div
       style={{
@@ -42,12 +49,13 @@ export function ShareCard({ title, subtitle, background, children }: ShareCardPr
             flex: 1,
             height: '100%',
             position: 'relative',
+            ...(wall && { maxWidth: 516 }),
           }}
         >
           <div
             style={{
               display: 'block',
-              fontSize: 67,
+              fontSize: wall ? 62 : 67,
               lineHeight: 1.1,
               letterSpacing: '-0.035em',
               lineClamp: 3,
@@ -63,6 +71,7 @@ export function ShareCard({ title, subtitle, background, children }: ShareCardPr
           )}
           <ShareCardBrand />
         </div>
+        {wall}
       </div>
     </div>
   )

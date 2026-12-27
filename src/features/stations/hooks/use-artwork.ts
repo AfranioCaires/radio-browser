@@ -1,10 +1,9 @@
 import { useCallback, useState } from 'react'
 
+import { isFullBleed } from '../lib/is-full-bleed'
 import type { Station } from '../lib/station'
 import { getStationColor } from '../lib/station-color'
 import { getStationInitials } from '../lib/station-initials'
-
-const FULL_BLEED_MIN_SIZE = 256
 
 type LoadedImage = { url: string; status: 'failed' | 'small' | 'large' }
 
@@ -12,8 +11,7 @@ function measure(image: HTMLImageElement): LoadedImage['status'] {
   const { naturalWidth, naturalHeight } = image
   if (naturalWidth === 0) return 'failed'
 
-  const isSquare = Math.abs(naturalWidth - naturalHeight) <= naturalWidth * 0.1
-  return isSquare && naturalWidth >= FULL_BLEED_MIN_SIZE ? 'large' : 'small'
+  return isFullBleed(naturalWidth, naturalHeight) ? 'large' : 'small'
 }
 
 export function useArtwork(station: Station) {

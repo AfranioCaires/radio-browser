@@ -6,14 +6,17 @@ import sharp from 'sharp'
 
 import { DEFAULT_LOCALE } from '@/features/i18n/lib/locales'
 import { createTranslate } from '@/features/i18n/lib/translate'
+import { getStations } from '@/features/stations/api/get-stations'
 import type { Station } from '@/features/stations/lib/station'
 import { getStationColor } from '@/features/stations/lib/station-color'
 import { getStationInitials } from '@/features/stations/lib/station-initials'
 import { getStationLabels } from '@/features/stations/lib/station-labels'
 
+import { HOME_CARD_BACKDROP_ID, HOME_CARD_STATIONS } from '../lib/home-card-stations'
 import { loadShareArtwork } from './load-share-artwork.server'
 import { ShareCard } from './share-card'
 import { ShareCardArtwork } from './share-card-artwork'
+import { ShareCardWall, WALL_TILE_SIZE } from './share-card-wall'
 
 const SIZE = { width: 1200, height: 630 }
 const NEUTRAL_BACKGROUND = { color: '#262626' }
@@ -39,13 +42,42 @@ function canDraw(text: string) {
   )
 }
 
-function createCard(
-  station: Station | null,
-  artwork: Awaited<ReturnType<typeof loadShareArtwork>>,
-) {
-  if (!station)
-    return <ShareCard title={t('appDescription')} background={NEUTRAL_BACKGROUND} />
+async function createHomeCard() {
+  const stations = await getStations(HOME_CARD_STATIONS.map(({ id }) => id)).catch(
+    () => [],
+  )
+  const tiles = await Promise.all(
+    HOME_CARD_STATIONS.map(async ({ id, name }) => {
+      const iconUrl = stations.find((station) => station.id === id)?.iconUrl
+      return { id, name, artwork: iconUrl ? await loadShareArtwork(iconUrl) : null }
+    }),
+  )
+  const backdrop = tiles.find(({ id }) => id === HOME_CARD_BACKDROP_ID)?.artwork?.backdrop
 
+  return (
+    <ShareCard
+      title={t('appDescription')}
+      background={{ ...NEUTRAL_BACKGROUND, image: backdrop }}
+      wall={
+        <ShareCardWall>
+          {tiles.map(({ id, name, artwork }) => (
+            <ShareCardArtwork
+              key={id}
+              artwork={artwork}
+              initials={getStationInitials(name)}
+              color={getStationColor(id)}
+              size={WALL_TILE_SIZE}
+              radius={22}
+            />
+          ))}
+        </ShareCardWall>
+      }
+    />
+  )
+}
+
+async function createStationCard(station: Station) {
+  const artwork = station.iconUrl ? await loadShareArtwork(station.iconUrl) : null
   const { name, details } = getStationLabels(station, t, DEFAULT_LOCALE)
   const color = getStationColor(station.id)
 
@@ -65,8 +97,8 @@ function createCard(
 }
 
 export async function renderShareCard(station: Station | null) {
-  const artwork = station?.iconUrl ? await loadShareArtwork(station.iconUrl) : null
-  const svg = await satori(createCard(station, artwork), { ...SIZE, fonts: FONTS })
+  const card = await (station ? createStationCard(station) : createHomeCard())
+  const svg = await satori(card, { ...SIZE, fonts: FONTS })
 
   return sharp(Buffer.from(svg))
     .png({ compressionLevel: 9, palette: true, quality: 90 })

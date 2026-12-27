@@ -1,10 +1,11 @@
 import sharp from 'sharp'
 
+import { isFullBleed } from '@/features/stations/lib/is-full-bleed'
 import { openPublicUrl } from '@/server/open-public-url.server'
 
 const TIMEOUT_MS = 6_000
 const MAX_BYTES = 4_000_000
-const FULL_BLEED_MIN_SIZE = 256
+const PLATE_BRIGHTNESS = 0.86
 
 async function download(url: string) {
   const response = await openPublicUrl(url, {
@@ -42,15 +43,16 @@ export async function loadShareArtwork(url: string) {
       .modulate({ saturation: 1.5 })
       .png()
       .toBuffer()
-    const enlarge = (outputWidth: number, outputHeight: number) =>
+    const enlarge = (outputWidth: number, outputHeight: number, brightness = 1) =>
       sharp(thumbnail)
+        .modulate({ brightness })
         .resize(outputWidth, outputHeight, { fit: 'cover' })
         .png()
         .toBuffer()
 
     const [cover, plate, backdrop] = await Promise.all([
       sharp(source).resize(408, 408, { fit: 'inside' }).png().toBuffer(),
-      enlarge(408, 408),
+      enlarge(408, 408, PLATE_BRIGHTNESS),
       enlarge(1200, 630),
     ])
 
@@ -58,7 +60,7 @@ export async function loadShareArtwork(url: string) {
       cover: toDataUri(cover),
       plate: toDataUri(plate),
       backdrop: toDataUri(backdrop),
-      isFullBleed: width === height && width >= FULL_BLEED_MIN_SIZE,
+      isFullBleed: isFullBleed(width, height),
     }
   } catch {
     return null
