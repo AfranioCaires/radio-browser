@@ -85,6 +85,10 @@ Celular (390 px) e computador (1280 px). WCAG AA. Tema claro, escuro e do sistem
 - 2026-12-27 — O voltar do Android fecha a gaveta de cima, uma por vez — pedido do autor.
 - 2026-12-27 — No celular, o player escurece e satura o que passa atrás, e o brilho da rádio fica parado na tela inteira — o autor achou o desfoque do celular fraco: capas brancas deixavam a barra cinza.
 - 2026-12-27 — O catálogo tem dois servidores: se um falha, o app passa para o outro. Cada rádio que começa a tocar conta uma vez no catálogo.
+- 2026-12-27 — "Em alta" é mais uma ordem da lista. "Surpreenda-me" fica ao lado do título, sorteia no mundo todo e respeita o gênero. "Perto de mim" fica na lista de países: procura em 100 km e, se não houver nada, em 300 km — aprovado pelo autor.
+- 2026-12-27 — A localização só é pedida ao tocar, vai arredondada (cerca de 1 km) e nunca é salva nem entra no link.
+- 2026-12-27 — A tela "Mundo" (globo) foi recusada pelo autor.
+- 2026-12-27 — No app instalado, o Chrome pinta a barra de baixo do Android com o `theme_color` do manifesto e não deixa a página mudar. A cor é o tom da barra de abas no escuro (`#1a1a1a`).
 
 ## Open questions
 - Tudo que está marcado (assumed).
