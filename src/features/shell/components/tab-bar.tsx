@@ -1,8 +1,9 @@
 import { Link } from '@tanstack/react-router'
-import { Compass, Heart } from 'lucide-react'
 
 import { useTranslation } from '@/features/i18n/hooks/use-translation'
 import { cn } from '@/lib/cn'
+
+import { SECTIONS } from '../lib/sections'
 
 const TAB_STYLES =
   'pressable grid flex-1 place-content-center place-items-center gap-0.5 text-xs/4 text-soft aria-[current=page]:font-medium aria-[current=page]:text-foreground [&_svg]:size-5'
@@ -18,14 +19,12 @@ export function TabBar({ hasPlayer }: { hasPlayer: boolean }) {
         !hasPlayer && 'glass-surface',
       )}
     >
-      <Link to='/' className={TAB_STYLES}>
-        <Compass />
-        {t('discover')}
-      </Link>
-      <Link to='/favorites' className={TAB_STYLES}>
-        <Heart />
-        {t('favorites')}
-      </Link>
+      {SECTIONS.map(({ to, label, Icon }) => (
+        <Link key={to} to={to} className={TAB_STYLES}>
+          <Icon />
+          {t(label)}
+        </Link>
+      ))}
     </nav>
   )
 }

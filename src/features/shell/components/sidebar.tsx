@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { Compass, Heart, Keyboard, Settings } from 'lucide-react'
+import { Keyboard, Settings } from 'lucide-react'
 
 import { SearchField } from '@/features/discover/components/search-field'
 import { FavoriteShortcuts } from '@/features/favorites/components/favorite-shortcuts'
@@ -8,6 +8,7 @@ import { cn } from '@/lib/cn'
 
 import { useNavigation } from '../hooks/use-navigation'
 import { useSidebarPeek } from '../hooks/use-sidebar-peek'
+import { SECTIONS } from '../lib/sections'
 import { useOverlayStore } from '../stores/overlay-store'
 import { sidebarItemStyles } from './sidebar-styles'
 import { SidebarToggle } from './sidebar-toggle'
@@ -42,14 +43,12 @@ export function Sidebar() {
         <div className='flex h-full scrollbar-none flex-col gap-0.5 overflow-y-auto overscroll-contain px-2.5 pt-14 pb-2.5'>
           <SearchField className='mb-2.5 rounded-[10px] [&_svg]:size-[18px] [&_svg]:stroke-[1.75]' />
           <nav aria-label={t('sections')} className='grid gap-0.5'>
-            <Link to='/' className={sidebarItemStyles}>
-              <Compass />
-              {t('discover')}
-            </Link>
-            <Link to='/favorites' className={sidebarItemStyles}>
-              <Heart />
-              {t('favorites')}
-            </Link>
+            {SECTIONS.map(({ to, label, Icon }) => (
+              <Link key={to} to={to} className={sidebarItemStyles}>
+                <Icon />
+                {t(label)}
+              </Link>
+            ))}
           </nav>
           <FavoriteShortcuts />
           <div className='mt-auto grid gap-0.5 pt-4'>

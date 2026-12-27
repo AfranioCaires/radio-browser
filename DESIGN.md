@@ -77,6 +77,12 @@ Celular (390 px) e computador (1280 px). WCAG AA. Tema claro, escuro e do sistem
 - 2026-12-26 — O ícone de música fica desativado, com dica, quando a rádio não informa — abrir uma janela só para dizer "não" incomoda.
 - 2026-12-27 — Os drawers usam o Vaul, não a Base UI — escolha do autor, que já o usava e confia no gesto.
 - 2026-12-27 — A barra de status do Android recebe a cor do topo da página e some junto com o brilho ao rolar; quando o navegador deixar a página passar por trás dela, entra um vidro no lugar — o autor não gostou da faixa preta.
+- 2026-12-27 — Estado, idioma e qualidade ficam num botão de filtros com a quantidade ligada; país, gênero e ordem continuam à vista — desenho aprovado pelo autor.
+- 2026-12-27 — Gêneros e idiomas são listas nossas, que juntam as várias formas de escrever do catálogo — na versão antiga a lista vinha crua e dava resultados estranhos.
+- 2026-12-27 — O título diz o que foi filtrado, separado por ponto ("Sertanejo · Minas Gerais") — "em", "no" e "na" mudam para cada lugar e idioma.
+- 2026-12-27 — Rádios repetidas viram um cartão, com escolha de qualidade no player. Só junta com nome, país, estado e site iguais — o nome sozinho misturaria rádios diferentes.
+- 2026-12-27 — Ouvidas recentemente: entra após 10 s tocando, uma vez por rádio, até 100, só no aparelho. No celular arrasta para remover, com lixeira redonda; no computador, "x" no lugar do horário — aprovado pelo autor.
+- 2026-12-27 — O voltar do Android fecha a gaveta de cima, uma por vez — pedido do autor.
 
 ## Open questions
 - Tudo que está marcado (assumed).

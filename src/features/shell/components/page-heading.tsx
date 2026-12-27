@@ -9,10 +9,11 @@ import { useOverlayStore } from '../stores/overlay-store'
 
 interface PageHeadingProps {
   title: string
+  action?: ReactNode
   children?: ReactNode
 }
 
-export function PageHeading({ title, children }: PageHeadingProps) {
+export function PageHeading({ title, action, children }: PageHeadingProps) {
   const { t } = useTranslation()
   const { isFloating } = useNavigation()
   const openSheet = useOverlayStore((state) => state.openSheet)
@@ -22,6 +23,7 @@ export function PageHeading({ title, children }: PageHeadingProps) {
       <h1 className='min-w-0 flex-1 text-[28px]/[34px] font-semibold tracking-[-0.03em] wrap-anywhere'>
         {title}
       </h1>
+      {action}
       {children && (
         <div className='order-last w-full min-w-0 md:@heading-row:order-none md:@heading-row:w-auto'>
           {children}

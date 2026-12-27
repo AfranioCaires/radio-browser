@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 
 import { useFavoritesStore } from '@/features/favorites/stores/favorites-store'
+import { useHistoryRecorder } from '@/features/history/hooks/use-history-recorder'
+import { useHistoryStore } from '@/features/history/stores/history-store'
 import { usePlayerPreferences } from '@/features/player/hooks/use-player-preferences'
 import { usePlayerStore } from '@/features/player/stores/player-store'
 import { useButtonHaptics } from '@/features/settings/hooks/use-button-haptics'
@@ -26,7 +28,11 @@ export function useAppShell() {
   const fitsPanel = useMediaQuery(FITS_PANEL)
   const station = usePlayerStore((state) => state.station)
 
-  useEffect(() => useFavoritesStore.getState().load(), [])
+  useEffect(() => {
+    useFavoritesStore.getState().load()
+    useHistoryStore.getState().load()
+  }, [])
+  useHistoryRecorder()
   usePlayerPreferences()
   useButtonHaptics()
   const { openSong } = useSongLookup(station)

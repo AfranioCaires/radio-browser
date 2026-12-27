@@ -6,6 +6,21 @@ export function toast(title: string) {
   toastManager.add({ title })
 }
 
-export function toastAction(title: string, label: string, onClick: () => void) {
-  toastManager.add({ title, timeout: 0, actionProps: { children: label, onClick } })
+export function toastAction(
+  title: string,
+  label: string,
+  onClick: () => void,
+  timeout = 0,
+) {
+  const id = toastManager.add({
+    title,
+    timeout,
+    actionProps: {
+      children: label,
+      onClick: () => {
+        toastManager.close(id)
+        onClick()
+      },
+    },
+  })
 }

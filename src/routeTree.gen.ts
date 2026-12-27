@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FavoritesRouteImport } from './routes/favorites'
+import { Route as HistoryRouteImport } from './routes/history'
 import { Route as VersionRouteImport } from './routes/version'
 import { Route as OgCardIdRouteImport } from './routes/og.$cardId'
 import { Route as RStationIdRouteImport } from './routes/r.$stationId'
@@ -24,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 const FavoritesRoute = FavoritesRouteImport.update({
   id: '/favorites',
   path: '/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VersionRoute = VersionRouteImport.update({
@@ -50,6 +56,7 @@ const TintStationIdRoute = TintStationIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/favorites': typeof FavoritesRoute
+  '/history': typeof HistoryRoute
   '/version': typeof VersionRoute
   '/og/$cardId': typeof OgCardIdRoute
   '/r/$stationId': typeof RStationIdRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/favorites': typeof FavoritesRoute
+  '/history': typeof HistoryRoute
   '/version': typeof VersionRoute
   '/og/$cardId': typeof OgCardIdRoute
   '/r/$stationId': typeof RStationIdRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/favorites': typeof FavoritesRoute
+  '/history': typeof HistoryRoute
   '/version': typeof VersionRoute
   '/og/$cardId': typeof OgCardIdRoute
   '/r/$stationId': typeof RStationIdRoute
@@ -77,6 +86,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/favorites'
+    | '/history'
     | '/version'
     | '/og/$cardId'
     | '/r/$stationId'
@@ -85,6 +95,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/favorites'
+    | '/history'
     | '/version'
     | '/og/$cardId'
     | '/r/$stationId'
@@ -93,6 +104,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/favorites'
+    | '/history'
     | '/version'
     | '/og/$cardId'
     | '/r/$stationId'
@@ -102,6 +114,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FavoritesRoute: typeof FavoritesRoute
+  HistoryRoute: typeof HistoryRoute
   VersionRoute: typeof VersionRoute
   OgCardIdRoute: typeof OgCardIdRoute
   RStationIdRoute: typeof RStationIdRoute
@@ -122,6 +135,13 @@ declare module '@tanstack/react-router' {
       path: '/favorites'
       fullPath: '/favorites'
       preLoaderRoute: typeof FavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/version': {
@@ -158,6 +178,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FavoritesRoute: FavoritesRoute,
+  HistoryRoute: HistoryRoute,
   VersionRoute: VersionRoute,
   OgCardIdRoute: OgCardIdRoute,
   RStationIdRoute: RStationIdRoute,
