@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import { useBackButton } from '@/hooks/use-back-button'
 import { useIsMobile } from '@/hooks/use-is-mobile'
 
 import { SheetDialog } from './sheet-dialog'
@@ -15,6 +16,7 @@ export interface SheetProps {
 
 export function Sheet(props: SheetProps) {
   const Surface = useIsMobile() ? SheetDrawer : SheetDialog
+  useBackButton(props.open, () => props.onOpenChange(false))
 
   return <Surface {...props} />
 }

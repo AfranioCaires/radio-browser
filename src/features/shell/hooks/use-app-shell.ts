@@ -11,6 +11,7 @@ import { useMediaQuery } from '@/hooks/use-media-query'
 
 import { getPlayerLayout } from '../lib/player-layout'
 import { useAppLaunch } from './use-app-launch'
+import { useExitGuard } from './use-exit-guard'
 import { useKeyboardShortcuts } from './use-keyboard-shortcuts'
 import { useNavigation } from './use-navigation'
 import { useServiceWorker } from './use-service-worker'
@@ -33,6 +34,7 @@ export function useAppShell() {
   useServiceWorker()
   useAppLaunch(focusSearch)
   useUpdateNotice()
+  useExitGuard()
 
   return {
     station,
