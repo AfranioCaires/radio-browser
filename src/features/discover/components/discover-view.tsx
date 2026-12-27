@@ -11,6 +11,7 @@ import { getDiscoverTitle } from '../lib/discover-title'
 import { DiscoverFilters } from './discover-filters'
 import { NearbyNotice } from './nearby-notice'
 import { StationResults } from './station-results'
+import { SurpriseButton } from './surprise-button'
 
 export function DiscoverView() {
   const { t, locale } = useTranslation()
@@ -31,6 +32,7 @@ export function DiscoverView() {
     <>
       <PageHeading
         title={getDiscoverTitle(query, t, locale, isNearby)}
+        action={<SurpriseButton />}
       >
         <DiscoverFilters />
       </PageHeading>
