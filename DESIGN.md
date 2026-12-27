@@ -1,0 +1,80 @@
+# DESIGN.md · Radio Browser
+
+> If this file and the code disagree, the code wins until the person decides. Note the conflict under Open questions.
+
+## Product
+App web para descobrir, ouvir e guardar rádios online, no computador e no celular. Trabalho principal: achar uma rádio e ouvir.
+
+## Audience and voice
+Público geral que fala português e tem saudade do rádio. Frases curtas, diretas e simpáticas, em pt-BR (assumed). O botão diz o que faz; o erro diz o que houve e o que fazer.
+
+## Mood
+Words: minimalista, preciso, bonito. "Imagina que a Vercel e a Linear tenham feito um radio browser, estilo Apple."
+Never like: clone do Spotify, dashboard genérico, shadcn padrão, retrô caricato (assumed).
+
+## Brand
+- Design system source: `src/styles/app.css`, `src/components/ui`.
+- Neutro puro. A cor vem das rádios: ícone, capa gerada e fundos. Exceção: verde da Apple nas chaves ligadas.
+- Fonte: San Francisco nos aparelhos da Apple, Inter no resto.
+- Símbolo: escala de sintonia, cinco traços com o do meio mais alto (assumed).
+
+## References
+- Apple Music — take: player sempre visível, capa como protagonista, tocar com um clique, fundo tingido pela capa; avoid: excesso de prateleiras e carrosséis.
+- Linear — take: listas densas e alinhadas, busca pelo teclado, transições rápidas; avoid: roxo com brilho.
+- Vercel — take: preto e branco, tipografia precisa, bordas finas; avoid: frieza de painel técnico.
+- Apple — take: respiro, hierarquia clara, movimento discreto; avoid: vidro e blur em tudo.
+
+## Foundations
+- **Cor:** papéis em `src/styles/app.css`. Nunca hex solto em componente.
+- **Tipo:** 28, 22, 20, 15 e 13 px. Pesos 400, 500 e 600.
+- **Raio:** 8 (campos), 12 (capas e botões), 20 (capa do "Tocando agora" e janelas).
+- **Sombra e blur:** só no que flutua. Blur só em selects, no player, na barra lateral e nas cápsulas de navegação.
+- **Movimento:** 150 a 200 ms para estado, 400 a 500 ms para folhas e "Tocando agora". Atalhos do teclado não animam ícones. Respeita `prefers-reduced-motion`.
+- **Interação:** pressionado encolhe 3%; anel de foco só pelo teclado e nunca em campo de texto, que só clareia; hover só com mouse; vibração só no toque.
+- **Ícones:** lucide, traço padrão.
+
+## States
+- Descobrir: carregando, populares, resultados, sem resultado, sem conexão, carregando mais, falha ao carregar mais.
+- Favoritas: vazia, lista, filtro sem resultado, removida com desfazer.
+- Player: nenhuma rádio, conectando, tocando, pausada, fora do ar.
+- Rádio: sem ícone, ícone minúsculo, nome longo, sem país ou gênero.
+
+## Constraints
+Celular (390 px) e computador (1280 px). WCAG AA. Tema claro, escuro e do sistema. Tudo utilizável pelo teclado.
+
+## Decisions log
+- 2026-12-26 — A cor vem da rádio que está tocando — o autor deixou a escolha em aberto; é o mais próximo do Apple Music.
+- 2026-12-26 — O fundo do player é o próprio ícone desfocado, sem ler pixels — a maioria dos servidores de ícones não libera leitura (CORS).
+- 2026-12-26 — Direção A (Capas) escolhida pelo autor entre três desenhos.
+- 2026-12-26 — Selects com o material do player, busca de país e filtro ligado preenchido com x; no celular viram folha — pedido do autor para seguirem o design.
+- 2026-12-26 — Configurações numa engrenagem: tema, 5 idiomas, país inicial, som, vibração, instalar — pedido do autor.
+- 2026-12-26 — Imagem de compartilhar por rádio, com a cor da capa — pedido do autor (Open Graph).
+- 2026-12-26 — Volume estica ao passar do limite; coração e setas respondem só ao clique — pedido do autor (microinterações).
+- 2026-12-26 — Blur só no que flutua por cima do conteúdo: selects e player. Janelas e folhas são sólidas — o autor testou blur em tudo e achou exagero.
+- 2026-12-26 — Regra geral: respeitar 100% o design language da Apple. Na dúvida, vale o que a Apple faria — pedido do autor.
+- 2026-12-26 — Fonte: San Francisco nos aparelhos da Apple, Inter no resto (a licença da SF não permite outro uso).
+- 2026-12-26 — Verde da Apple só nas chaves ligadas, em teste: o autor tem receio de lembrar o Spotify.
+- 2026-12-26 — Player com ícones cheios: setas duplas e alto-falante.
+- 2026-12-26 — Busca simples e avançada viram um campo com dois filtros — duas abas para a mesma tarefa.
+- 2026-12-26 — Antes de buscar, aparecem as rádios populares no Brasil — dá para ouvir algo sem digitar.
+- 2026-12-26 — Favoritas em uma lista contínua, sem páginas — são itens locais, com filtro.
+
+- 2026-12-26 — Desenho aprovado e programado.
+- 2026-12-26 — "Que música é essa?" é só um ícone; o nome aparece ao passar o mouse — pedido do autor.
+- 2026-12-26 — A música vem do que a rádio transmite, sem serviço externo. Reconhecer pelo som exigiria um serviço pago. O autor decidiu ficar só no gratuito.
+- 2026-12-26 — Pesquisa por nome procura no mundo todo; o país inicial vale só para a lista de abertura — pedido do autor.
+- 2026-12-26 — Fade de 1,5 s ao tocar e 0,9 s ao pausar, em curva que acompanha o ouvido — o autor achou o anterior pouco perceptível.
+- 2026-12-26 — A barra lateral é um painel solto que pode ser escondido (botão ou tecla `[`); escondida, aparece ao encostar o mouse na borda esquerda — o autor recusou a versão colada na borda e escolheu esta no desenho.
+- 2026-12-26 — A barra lateral é de vidro, e buscar com ela escondida abre o campo no lugar da lupa, sem abrir a barra — o autor achou a versão chapada fora do design da Apple.
+- 2026-12-26 — Uma luz só: o fundo da rádio passa por trás da página, da barra e do player ao lado, que são o mesmo vidro. A barra de rolagem é fina e só aparece ao rolar — o autor notou um fundo cortando o outro.
+- 2026-12-27 — Cápsula flutuante rejeitada pelo autor. O player é um bloco de canto 18 px, rente embaixo e alinhado à barra lateral, que vai de cima a baixo; no celular, faixa única com as abas.
+- 2026-12-27 — Vidro (`glass-surface`) só no que flutua. Básico bem feito, sem refração: luz de 12% em cima/esquerda e 4% embaixo/direita, nenhum preto na borda, preenchimento quase transparente e uniforme (degradê cria listras). Referência do autor: robot-fleet.reui.io.
+- 2026-12-27 — No player ficam coração, controles e volume; música, compartilhar e temporizador vão para o menu de três pontos — aprovado pelo autor.
+- 2026-12-27 — Player e barra lateral têm o mesmo desfoque: capas atrás do player viram só cor, sem forma — pedido do autor.
+- 2026-12-27 — A luz (`shadow-rim`) fica no vidro, na pílula selecionada dos seletores e nos filtros de Descobrir. Nunca em campos, grupos, botões ou janelas: dois contornos um dentro do outro — rejeitado pelo autor.
+- 2026-12-27 — O brilho da rádio cobre a janela inteira no desktop, fraco embaixo: sem cor atrás, o vidro vira cinza.
+- 2026-12-26 — Navegação flutuante e player ao lado são opções em Configurações, só no computador. Abaixo de 1100 px o player volta para baixo — pedido do autor.
+- 2026-12-26 — O ícone de música fica desativado, com dica, quando a rádio não informa — abrir uma janela só para dizer "não" incomoda.
+
+## Open questions
+- Tudo que está marcado (assumed).
