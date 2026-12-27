@@ -26,5 +26,11 @@ dist-ssr
 #env files
 .env
 
+.output
+.nitro
+.tanstack
+.vercel
+coverage
+
 .agents/
 skills-lock.json
