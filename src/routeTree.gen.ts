@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as HistoryRouteImport } from './routes/history'
+import { Route as ManifestDotwebmanifestRouteImport } from './routes/manifest[.]webmanifest'
 import { Route as VersionRouteImport } from './routes/version'
 import { Route as OgCardIdRouteImport } from './routes/og.$cardId'
 import { Route as RStationIdRouteImport } from './routes/r.$stationId'
@@ -30,6 +31,11 @@ const FavoritesRoute = FavoritesRouteImport.update({
 const HistoryRoute = HistoryRouteImport.update({
   id: '/history',
   path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ManifestDotwebmanifestRoute = ManifestDotwebmanifestRouteImport.update({
+  id: '/manifest.webmanifest',
+  path: '/manifest.webmanifest',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VersionRoute = VersionRouteImport.update({
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/favorites': typeof FavoritesRoute
   '/history': typeof HistoryRoute
+  '/manifest.webmanifest': typeof ManifestDotwebmanifestRoute
   '/version': typeof VersionRoute
   '/og/$cardId': typeof OgCardIdRoute
   '/r/$stationId': typeof RStationIdRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/favorites': typeof FavoritesRoute
   '/history': typeof HistoryRoute
+  '/manifest.webmanifest': typeof ManifestDotwebmanifestRoute
   '/version': typeof VersionRoute
   '/og/$cardId': typeof OgCardIdRoute
   '/r/$stationId': typeof RStationIdRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/favorites': typeof FavoritesRoute
   '/history': typeof HistoryRoute
+  '/manifest.webmanifest': typeof ManifestDotwebmanifestRoute
   '/version': typeof VersionRoute
   '/og/$cardId': typeof OgCardIdRoute
   '/r/$stationId': typeof RStationIdRoute
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/favorites'
     | '/history'
+    | '/manifest.webmanifest'
     | '/version'
     | '/og/$cardId'
     | '/r/$stationId'
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/favorites'
     | '/history'
+    | '/manifest.webmanifest'
     | '/version'
     | '/og/$cardId'
     | '/r/$stationId'
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/favorites'
     | '/history'
+    | '/manifest.webmanifest'
     | '/version'
     | '/og/$cardId'
     | '/r/$stationId'
@@ -115,6 +127,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FavoritesRoute: typeof FavoritesRoute
   HistoryRoute: typeof HistoryRoute
+  ManifestDotwebmanifestRoute: typeof ManifestDotwebmanifestRoute
   VersionRoute: typeof VersionRoute
   OgCardIdRoute: typeof OgCardIdRoute
   RStationIdRoute: typeof RStationIdRoute
@@ -142,6 +155,13 @@ declare module '@tanstack/react-router' {
       path: '/history'
       fullPath: '/history'
       preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/manifest.webmanifest': {
+      id: '/manifest.webmanifest'
+      path: '/manifest.webmanifest'
+      fullPath: '/manifest.webmanifest'
+      preLoaderRoute: typeof ManifestDotwebmanifestRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/version': {
@@ -179,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FavoritesRoute: FavoritesRoute,
   HistoryRoute: HistoryRoute,
+  ManifestDotwebmanifestRoute: ManifestDotwebmanifestRoute,
   VersionRoute: VersionRoute,
   OgCardIdRoute: OgCardIdRoute,
   RStationIdRoute: RStationIdRoute,

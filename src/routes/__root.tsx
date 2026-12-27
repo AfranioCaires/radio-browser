@@ -6,6 +6,7 @@ import { loadSettings } from '@/features/settings/lib/load-settings'
 import { createShareMeta } from '@/features/sharing/lib/share-meta'
 import { NotFound } from '@/features/shell/components/not-found'
 import { RootDocument } from '@/features/shell/components/root-document'
+import { getManifestUrl } from '@/features/shell/lib/manifest'
 import { getOrigin } from '@/lib/get-origin'
 
 import appCss from '@/styles/app.css?url'
@@ -35,7 +36,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { rel: 'stylesheet', href: appCss },
         { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
         { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png' },
-        { rel: 'manifest', href: '/manifest.webmanifest' },
+        { rel: 'manifest', href: getManifestUrl(settings.theme) },
       ],
     }
   },
