@@ -88,7 +88,11 @@ Celular (390 px) e computador (1280 px). WCAG AA. Tema claro, escuro e do sistem
 - 2026-12-27 — "Em alta" é mais uma ordem da lista. "Surpreenda-me" fica ao lado do título, sorteia no mundo todo e respeita o gênero. "Perto de mim" fica na lista de países: procura em 100 km e, se não houver nada, em 300 km — aprovado pelo autor.
 - 2026-12-27 — A localização só é pedida ao tocar, vai arredondada (cerca de 1 km) e nunca é salva nem entra no link.
 - 2026-12-27 — A tela "Mundo" (globo) foi recusada pelo autor.
-- 2026-12-27 — No app instalado, o Chrome pinta a barra de baixo do Android com o `theme_color` do manifesto e não deixa a página mudar. A cor é o tom da barra de abas no escuro (`#1a1a1a`).
+- 2026-12-27 — No app instalado, o Chrome pinta a barra de baixo do Android com o `theme_color` do manifesto e não deixa a página mudar. A cor é a da barra de abas em cada tema (`#1a1a1a` e `#ffffff`); no tema do aparelho, ela segue o celular.
+- 2026-12-27 — A tela de música mostra a capa vinda da busca pública da Apple. O autor achou o selo da Apple feio: os três serviços ficam em lista, cada um com o seu ícone.
+- 2026-12-27 — As músicas achadas (até 100) ficam em Recentes, ao lado das rádios.
+- 2026-12-27 — A luz dos botões vem só do topo também no tema claro: igual dos dois lados, virava um contorno branco.
+- 2026-12-27 — Engrenagem, sortear e a busca do celular ganham vidro com luz no topo, como os filtros. O X de toda janela fica num círculo cinza, sem luz, porque a janela é sólida. Corações da lista continuam sem fundo.
 
 ## Open questions
 - Tudo que está marcado (assumed).

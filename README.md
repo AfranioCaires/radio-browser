@@ -31,7 +31,7 @@ takes its colours from the station you are listening to.
 | **Listening** | Sound fades in and out, and a dropped station reconnects on its own |
 | **Favorites** | Save, edit, import and export stations |
 | **Sharing** | Every station has a link with its own preview image |
-| **What's playing** | Shows the current song when the station reports it |
+| **What's playing** | Shows the current song and its cover when the station reports it, and keeps the songs found |
 | **Sleep timer** | Turns the radio off after 15, 30 or 60 minutes |
 | **Your layout** | Sidebar or floating navigation, with the player at the bottom or on the side |
 | **Keyboard** | Play, skip, search, save and share without the mouse; press `?` for the list |
@@ -83,7 +83,7 @@ Zustand and Zod. Tested with Vitest, linted and formatted with Oxlint and Oxfmt.
 ## Where the data comes from
 
 - Stations come from the community directory at [radio-browser.info](https://www.radio-browser.info/).
-- Song names come from the stream itself, and not every station sends them.
+- Song names come from the stream itself, and not every station sends them. Covers come from Apple’s public search, which receives the song and the artist.
 - Only stations with a secure address (`https`) are listed, because browsers block the others.
 
 > This is a challenge by [Coodesh](https://coodesh.com/)
