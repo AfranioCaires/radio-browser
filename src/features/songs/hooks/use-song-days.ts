@@ -5,12 +5,14 @@ import { groupByDay } from '@/lib/group-by-day'
 import { toastAction } from '@/lib/toast'
 
 import { useSongHistoryStore } from '../stores/song-history-store'
+import { useMissingCovers } from './use-missing-covers'
 
 const UNDO_MS = 6_000
 
 export function useSongDays() {
   const { t, locale } = useTranslation()
   const [now] = useState(Date.now)
+  useMissingCovers()
   const { songs, isReady, replace } = useSongHistoryStore()
 
   return {

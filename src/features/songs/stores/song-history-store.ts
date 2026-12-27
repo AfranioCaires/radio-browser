@@ -8,11 +8,15 @@ import { isSameSong, savedSongSchema, type SavedSong } from '../lib/song'
 const STORAGE_KEY = 'radio-browser:songs'
 const MAX_SONGS = 100
 
+type SongCover = Pick<SavedSong, 'coverUrl' | 'appleMusicUrl'>
+
 interface SongHistoryState {
   songs: SavedSong[]
   isReady: boolean
   load: () => void
   remember: (song: SavedSong) => void
+  addCover: (song: SavedSong, cover: SongCover) => void
+  remove: (song: SavedSong) => void
   replace: (songs: SavedSong[]) => void
 }
 
@@ -21,6 +25,9 @@ export const useSongHistoryStore = create<SongHistoryState>()((set, get) => {
     writeStorage(STORAGE_KEY, songs)
     set({ songs })
   }
+
+  const getOthers = (song: SavedSong) =>
+    get().songs.filter((other) => !isSameSong(other, song))
 
   return {
     songs: [],
@@ -31,10 +38,14 @@ export const useSongHistoryStore = create<SongHistoryState>()((set, get) => {
       )
       set({ isReady: true })
     },
-    remember: (song) => {
-      const others = get().songs.filter((other) => !isSameSong(other, song))
-      replace([song, ...others].slice(0, MAX_SONGS))
-    },
+    remember: (song) => replace([song, ...getOthers(song)].slice(0, MAX_SONGS)),
+    remove: (song) => replace(getOthers(song)),
+    addCover: (song, cover) =>
+      replace(
+        get().songs.map((item) =>
+          isSameSong(item, song) ? { ...item, ...cover } : item,
+        ),
+      ),
     replace,
   }
 })

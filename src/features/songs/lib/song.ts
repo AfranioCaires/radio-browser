@@ -10,6 +10,7 @@ export const savedSongSchema = songSchema.extend({
   // Songs saved before the list had dates count from the day they are first read.
   foundAt: z.number().catch(() => Date.now()),
   station: stationSchema.optional().catch(undefined),
+  /** Empty when the search found none, so that it is not repeated. */
   coverUrl: z.string().optional().catch(undefined),
   appleMusicUrl: z.string().optional().catch(undefined),
 })

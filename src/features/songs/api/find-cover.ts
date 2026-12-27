@@ -32,7 +32,7 @@ async function searchStore(
     country,
   })
   const response = await fetch(`${SEARCH_URL}?${params}`, { signal })
-  if (!response.ok) return null
+  if (!response.ok) throw new Error(`Cover search answered ${response.status}`)
 
   const { results } = resultsSchema.parse(await response.json())
   const match = results.find(

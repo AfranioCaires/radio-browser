@@ -3,12 +3,14 @@ import { Link } from '@tanstack/react-router'
 import { useTranslation } from '@/features/i18n/hooks/use-translation'
 import { useOverlayStore } from '@/features/shell/stores/overlay-store'
 
+import { useMissingCovers } from '../hooks/use-missing-covers'
 import type { SavedSong } from '../lib/song'
 import { SongRow } from './song-row'
 
 export function SongHistory({ songs }: { songs: SavedSong[] }) {
   const { t } = useTranslation()
   const { openSheet, closeAll } = useOverlayStore()
+  useMissingCovers()
 
   return (
     <section className='mt-5'>

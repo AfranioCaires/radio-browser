@@ -47,12 +47,28 @@ it('clears the history and brings it back', async () => {
 it('lists the songs found, with their own clear button', async () => {
   useSongHistoryStore
     .getState()
-    .remember({ title: 'Sina', artist: 'Djavan', foundAt: Date.now() })
+    .remember({ title: 'Sina', artist: 'Djavan', foundAt: Date.now(), coverUrl: '' })
   renderHistory()
 
   await userEvent.click(await screen.findByRole('radio', { name: 'Músicas' }))
-  expect(await screen.findByRole('button', { name: /Sina/ })).toBeVisible()
+  expect(await screen.findByText('Sina')).toBeVisible()
 
   await userEvent.click(screen.getByRole('button', { name: 'Limpar' }))
   expect(screen.getByText('Nenhuma música ainda')).toBeVisible()
+})
+
+it('removes one song and keeps the others', async () => {
+  for (const title of ['Sina', 'Oceano']) {
+    useSongHistoryStore
+      .getState()
+      .remember({ title, artist: 'Djavan', foundAt: Date.now(), coverUrl: '' })
+  }
+  renderHistory()
+  await userEvent.click(await screen.findByRole('radio', { name: 'Músicas' }))
+
+  const [remove] = await screen.findAllByRole('button', { name: /Tirar .*: Sina/ })
+  await userEvent.click(remove!)
+
+  expect(screen.queryByText('Sina')).not.toBeInTheDocument()
+  expect(screen.getByText('Oceano')).toBeVisible()
 })
