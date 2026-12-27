@@ -52,8 +52,8 @@ export async function loadShareArtwork(url: string) {
 
     const [cover, plate, backdrop] = await Promise.all([
       sharp(source).resize(408, 408, { fit: 'inside' }).png().toBuffer(),
-      enlarge(408, 408, PLATE_BRIGHTNESS),
-      enlarge(1200, 630),
+      enlarge(204, 204, PLATE_BRIGHTNESS),
+      enlarge(600, 315),
     ])
 
     return {

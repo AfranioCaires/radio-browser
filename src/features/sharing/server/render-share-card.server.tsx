@@ -1,6 +1,7 @@
 import interLatinMedium from '@fontsource/inter/files/inter-latin-500-normal.woff2?inline'
 import interLatinSemibold from '@fontsource/inter/files/inter-latin-600-normal.woff2?inline'
 import interLatinExtSemibold from '@fontsource/inter/files/inter-latin-ext-600-normal.woff2?inline'
+import type { ReactElement } from 'react'
 import satori from 'satori'
 import sharp from 'sharp'
 
@@ -96,11 +97,18 @@ async function createStationCard(station: Station) {
   )
 }
 
-export async function renderShareCard(station: Station | null) {
-  const card = await (station ? createStationCard(station) : createHomeCard())
+async function renderCard(card: ReactElement) {
   const svg = await satori(card, { ...SIZE, fonts: FONTS })
 
   return sharp(Buffer.from(svg))
     .png({ compressionLevel: 9, palette: true, quality: 90 })
     .toBuffer()
+}
+
+export async function renderStationCard(station: Station) {
+  return renderCard(await createStationCard(station))
+}
+
+export async function renderHomeCard() {
+  return renderCard(await createHomeCard())
 }

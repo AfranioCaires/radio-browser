@@ -27,7 +27,10 @@ export function ShareCard({
         fontFamily: 'Inter',
         fontWeight: 600,
         backgroundColor: background.color,
-        ...(background.image && { backgroundImage: `url(${background.image})` }),
+        ...(background.image && {
+          backgroundImage: `url(${background.image})`,
+          backgroundSize: '100% 100%',
+        }),
       }}
     >
       <div

@@ -28,7 +28,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           title: 'Radio Browser',
           description: t('appDescription'),
           url: origin,
-          imageUrl: `${origin}/og/home`,
+          imageUrl: `${origin}/share-home.png`,
         }),
       ],
       links: [
