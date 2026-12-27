@@ -1,9 +1,9 @@
 import { useState } from 'react'
 
 import { useTranslation } from '@/features/i18n/hooks/use-translation'
+import { groupByDay } from '@/lib/group-by-day'
 import { toastAction } from '@/lib/toast'
 
-import { groupByDay } from '../lib/group-by-day'
 import { useHistoryStore } from '../stores/history-store'
 
 const UNDO_MS = 6_000
@@ -14,7 +14,7 @@ export function useHistory() {
   const { entries, isReady, replace } = useHistoryStore()
 
   return {
-    days: groupByDay(entries, now, locale),
+    days: groupByDay(entries, ({ playedAt }) => playedAt, now, locale),
     stations: entries.map(({ station }) => station),
     isEmpty: isReady && entries.length === 0,
     clear: () => {

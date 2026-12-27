@@ -87,8 +87,7 @@ export const ptBR = {
   favoritesImported: 'Favoritas importadas',
   importFailed: 'Esse arquivo não é de favoritas.',
   whatSong: 'Que música é essa?',
-  songListening: 'Perguntando à rádio',
-  songListeningHint: 'Só um instante.',
+  songListening: 'Procurando a música',
   songMissing: 'Não achei a música',
   songMissingBody: 'Esta rádio não informou o nome da música.',
   foundBefore: 'Achadas antes',
@@ -172,7 +171,6 @@ export const ptBR = {
   genreClassical: 'Clássica',
   genreFlashback: 'Flashback',
   recent: 'Recentes',
-  recentlyPlayed: 'Ouvidas recentemente',
   clearHistory: 'Limpar',
   historyCleared: 'Histórico apagado',
   undo: 'Desfazer',
@@ -195,6 +193,15 @@ export const ptBR = {
   noStationsNearby: 'Nenhuma rádio informa que fica perto daqui.',
   surpriseMe: 'Surpreenda-me',
   surpriseFailed: 'Não deu para sortear uma rádio.',
+  songPlayingOn: 'Tocando agora em {name}',
+  songPlayedOn: 'Tocou em {name}',
+  openIn: 'Abrir no {name}',
+  seeAll: 'Ver todas',
+  stations: 'Rádios',
+  songs: 'Músicas',
+  songsEmptyTitle: 'Nenhuma música ainda',
+  songsEmptyBody: 'Toque na nota musical do player para descobrir o que está tocando.',
+  songsCleared: 'Músicas apagadas',
 }
 
 export type MessageKey = keyof typeof ptBR

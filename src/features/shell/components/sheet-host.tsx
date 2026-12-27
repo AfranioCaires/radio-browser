@@ -9,6 +9,7 @@ const TITLES: Record<SheetContent['type'], MessageKey> = {
   share: 'shareStation',
   edit: 'editStation',
   song: 'whatSong',
+  'found-song': 'whatSong',
   settings: 'settings',
   shortcuts: 'shortcuts',
 }
@@ -22,6 +23,7 @@ export function SheetHost() {
       title={sheet ? t(TITLES[sheet.type]) : ''}
       open={isSheetOpen}
       onOpenChange={setSheetOpen}
+      hidesTitle={sheet?.type === 'song' || sheet?.type === 'found-song'}
       wide={sheet?.type === 'settings'}
     >
       {sheet && <SheetBody sheet={sheet} onDone={() => setSheetOpen(false)} />}

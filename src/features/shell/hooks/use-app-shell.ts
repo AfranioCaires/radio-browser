@@ -9,6 +9,7 @@ import { usePlayerStore } from '@/features/player/stores/player-store'
 import { useButtonHaptics } from '@/features/settings/hooks/use-button-haptics'
 import { useSettings } from '@/features/settings/hooks/use-settings'
 import { useSongLookup } from '@/features/songs/hooks/use-song-lookup'
+import { useSongHistoryStore } from '@/features/songs/stores/song-history-store'
 import { useIsMobile } from '@/hooks/use-is-mobile'
 import { useMediaQuery } from '@/hooks/use-media-query'
 
@@ -32,6 +33,7 @@ export function useAppShell() {
   useEffect(() => {
     useFavoritesStore.getState().load()
     useHistoryStore.getState().load()
+    useSongHistoryStore.getState().load()
   }, [])
   useHistoryRecorder()
   useListenCount()

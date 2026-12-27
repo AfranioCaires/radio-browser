@@ -1,10 +1,11 @@
 import type { Station } from '@/features/stations/lib/station'
+import type { Day } from '@/lib/group-by-day'
 
-import type { HistoryDay } from '../lib/group-by-day'
+import type { HistoryEntry } from '../lib/history-entry'
 import { HistoryRow } from './history-row'
 
 interface HistoryDaySectionProps {
-  day: HistoryDay
+  day: Day<HistoryEntry>
   queue: Station[]
 }
 

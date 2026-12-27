@@ -1,27 +1,29 @@
 import { useTranslation } from '@/features/i18n/hooks/use-translation'
 import { StationArtwork } from '@/features/stations/components/station-artwork'
 import type { Station } from '@/features/stations/lib/station'
+import { cn } from '@/lib/cn'
 
-const RIPPLE =
-  'absolute inset-0 animate-ripple rounded-[18px] border-2 border-soft opacity-0'
+const RINGS = [
+  '-inset-[62px] [animation-delay:0.4s]',
+  '-inset-[38px] [animation-delay:0.2s]',
+  '-inset-[17px]',
+]
 
 export function SongSearching({ station }: { station: Station }) {
   const { t } = useTranslation()
 
   return (
-    <div className='grid justify-items-center gap-1.5 text-center'>
-      <div className='relative mt-5 mb-8.5'>
-        <span className={RIPPLE} />
-        <span className={`${RIPPLE} [animation-delay:0.8s]`} />
-        <span className={`${RIPPLE} [animation-delay:1.6s]`} />
-        <StationArtwork
-          station={station}
-          framed
-          className='size-26 rounded-[18px] text-3xl'
-        />
+    <div className='grid justify-items-center pt-[68px] pb-6 text-center'>
+      <div className='relative mb-[76px]'>
+        {RINGS.map((ring) => (
+          <span
+            key={ring}
+            className={cn('absolute animate-breathe rounded-full bg-glass', ring)}
+          />
+        ))}
+        <StationArtwork station={station} className='size-26 rounded-full text-3xl' />
       </div>
-      <p className='font-medium'>{t('songListening')}</p>
-      <p className='text-[13px]/[18px] text-muted-foreground'>{t('songListeningHint')}</p>
+      <p className='text-xl/7 font-semibold tracking-[-0.02em]'>{t('songListening')}</p>
     </div>
   )
 }

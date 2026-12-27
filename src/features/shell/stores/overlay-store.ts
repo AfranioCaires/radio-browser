@@ -1,9 +1,11 @@
 import { create } from 'zustand'
 
+import type { SavedSong } from '@/features/songs/lib/song'
 import type { Station } from '@/features/stations/lib/station'
 
 export type SheetContent =
   | { type: 'share' | 'edit' | 'song'; station: Station }
+  | { type: 'found-song'; song: SavedSong }
   | { type: 'settings' | 'shortcuts' }
 
 interface OverlayState {
@@ -15,6 +17,7 @@ interface OverlayState {
   setSheetOpen: (isOpen: boolean) => void
   setNowPlayingOpen: (isOpen: boolean) => void
   setSearchOpen: (isOpen: boolean) => void
+  closeAll: () => void
 }
 
 export const useOverlayStore = create<OverlayState>()((set) => ({
@@ -26,4 +29,6 @@ export const useOverlayStore = create<OverlayState>()((set) => ({
   setSheetOpen: (isSheetOpen) => set({ isSheetOpen }),
   setNowPlayingOpen: (isNowPlayingOpen) => set({ isNowPlayingOpen }),
   setSearchOpen: (isSearchOpen) => set({ isSearchOpen }),
+  closeAll: () =>
+    set({ isSheetOpen: false, isNowPlayingOpen: false, isSearchOpen: false }),
 }))

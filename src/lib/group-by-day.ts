@@ -1,14 +1,11 @@
-import type { Locale } from '@/features/i18n/lib/locales'
-import { capitalize } from '@/lib/capitalize'
-
-import type { HistoryEntry } from './history-entry'
+import { capitalize } from './capitalize'
 
 const DAY_MS = 24 * 60 * 60_000
 const DAYS_WITH_WEEKDAY = 7
 
-export interface HistoryDay {
+export interface Day<Entry> {
   label: string
-  entries: HistoryEntry[]
+  entries: Entry[]
 }
 
 function startOfDay(time: number) {
@@ -20,7 +17,7 @@ function getDaysAgo(time: number, now: number) {
   return Math.round((startOfDay(now) - startOfDay(time)) / DAY_MS)
 }
 
-function getDayLabel(time: number, now: number, locale: Locale) {
+function getDayLabel(time: number, now: number, locale: string) {
   const daysAgo = getDaysAgo(time, now)
   if (daysAgo <= 1) {
     const relative = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' })
@@ -33,11 +30,16 @@ function getDayLabel(time: number, now: number, locale: Locale) {
   return new Date(time).toLocaleDateString(locale, { day: 'numeric', month: 'long' })
 }
 
-export function groupByDay(entries: HistoryEntry[], now: number, locale: Locale) {
-  const days: HistoryDay[] = []
+export function groupByDay<Entry>(
+  entries: Entry[],
+  getTime: (entry: Entry) => number,
+  now: number,
+  locale: string,
+) {
+  const days: Day<Entry>[] = []
 
   for (const entry of entries) {
-    const label = getDayLabel(entry.playedAt, now, locale)
+    const label = getDayLabel(getTime(entry), now, locale)
     const lastDay = days.at(-1)
     if (lastDay?.label === label) lastDay.entries.push(entry)
     if (lastDay?.label !== label) days.push({ label, entries: [entry] })

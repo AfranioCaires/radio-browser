@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, it } from 'vitest'
 
 import { Toaster } from '@/components/ui/toaster'
+import { useSongHistoryStore } from '@/features/songs/stores/song-history-store'
 import { createStation } from '@/test/create-station'
 import { TestProviders } from '@/test/test-providers'
 import { TestRouter } from '@/test/test-router'
@@ -26,6 +27,7 @@ const findRow = () => screen.findByRole('button', { name: 'Ouvir Rádio Aurora' 
 beforeEach(() => {
   localStorage.clear()
   useHistoryStore.getState().load()
+  useSongHistoryStore.getState().load()
 })
 
 it('clears the history and brings it back', async () => {
@@ -40,4 +42,17 @@ it('clears the history and brings it back', async () => {
   await userEvent.click(await screen.findByRole('button', { name: 'Desfazer' }))
   await waitFor(findRow)
   expect(screen.queryByRole('button', { name: 'Desfazer' })).not.toBeInTheDocument()
+})
+
+it('lists the songs found, with their own clear button', async () => {
+  useSongHistoryStore
+    .getState()
+    .remember({ title: 'Sina', artist: 'Djavan', foundAt: Date.now() })
+  renderHistory()
+
+  await userEvent.click(await screen.findByRole('radio', { name: 'Músicas' }))
+  expect(await screen.findByRole('button', { name: /Sina/ })).toBeVisible()
+
+  await userEvent.click(screen.getByRole('button', { name: 'Limpar' }))
+  expect(screen.getByText('Nenhuma música ainda')).toBeVisible()
 })
