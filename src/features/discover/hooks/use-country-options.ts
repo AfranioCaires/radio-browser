@@ -6,6 +6,7 @@ import { getRegionName } from '@/features/i18n/lib/region-name'
 import { getCountryTotals } from '@/features/stations/api/get-country-totals'
 
 import { ANY_COUNTRY } from '../lib/discover-search'
+import { orderCountries } from '../lib/order-countries'
 
 export function useCountryOptions(selected: string) {
   const { t, locale } = useTranslation()
@@ -18,14 +19,15 @@ export function useCountryOptions(selected: string) {
   return useMemo(() => {
     const known =
       countries ?? (selected === ANY_COUNTRY ? [] : [{ code: selected, total: 0 }])
-    const options = known
-      .map(({ code, total }) => ({
-        value: code,
-        label: getRegionName(code, locale),
-        detail: total ? total.toLocaleString(locale) : undefined,
-      }))
-      .toSorted((a, b) => a.label.localeCompare(b.label, locale))
+    const options = known.map(({ code, total }) => ({
+      value: code,
+      label: getRegionName(code, locale),
+      detail: total ? total.toLocaleString(locale) : undefined,
+    }))
 
-    return [{ value: ANY_COUNTRY, label: t('allCountries') }, ...options]
+    return [
+      { value: ANY_COUNTRY, label: t('allCountries') },
+      ...orderCountries(options, selected, locale),
+    ]
   }, [countries, selected, locale, t])
 }
