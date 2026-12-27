@@ -10,7 +10,7 @@ export function ShortcutsPanel() {
     { label: t('shortcutToggle'), keys: [t('keySpace')] },
     { label: t('shortcutStep'), keys: ['←', '→'] },
     { label: t('shortcutFavorite'), keys: ['F'] },
-    { label: t('shortcutShare'), keys: ['C'] },
+    { label: t('share'), keys: ['C'] },
     { label: t('whatSong'), keys: ['M'] },
     { label: t('shortcutSearch'), keys: ['/'] },
     ...(isFloating ? [] : [{ label: t('sidebar'), keys: ['['] }]),

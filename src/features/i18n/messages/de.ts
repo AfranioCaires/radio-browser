@@ -71,7 +71,6 @@ export const de: Messages = {
   favoritesEmptyBody: 'Tippe aufs Herz, dann findest du sie immer hier.',
   toGetStarted: 'Zum Einstieg',
   editStation: 'Sender bearbeiten',
-  editNamed: '{name} bearbeiten',
   editScope: 'Ändert nur deine Liste.',
   name: 'Name',
   streamAddress: 'Stream-Adresse',
@@ -143,7 +142,7 @@ export const de: Messages = {
   shortcutToggle: 'Abspielen oder pausieren',
   shortcutStep: 'Voriger und nächster Sender',
   shortcutFavorite: 'Favorisieren',
-  shortcutShare: 'Teilen',
+  share: 'Teilen',
   shortcutSearch: 'Suchen',
   hideSidebar: 'Seitenleiste ausblenden',
   showSidebar: 'Seitenleiste einblenden',
@@ -213,4 +212,6 @@ export const de: Messages = {
   switchWhenOffAir: 'Wechseln bei Sendeausfall',
   switchWhenOffAirHint: 'Kommt er nicht zurück, läuft ein ähnlicher Sender.',
   switchedStation: '{name} sendet nicht mehr. Jetzt läuft {next}.',
+  moreNamed: 'Weitere Optionen: {name}',
+  removeFromFavorites: 'Aus Favoriten entfernen',
 }

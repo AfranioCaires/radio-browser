@@ -99,6 +99,10 @@ Celular (390 px) e computador (1280 px). WCAG AA. Tema claro, escuro e do sistem
 - 2026-12-27 — "Para você" é uma fileira só, abaixo dos filtros, com rádios dos três gêneros mais ouvidos no histórico, sem as já ouvidas nem as favoritas. Some ao buscar ou filtrar. A lista de abertura passa a ter o título "Descobrir" — aprovado pelo autor.
 - 2026-12-27 — Se a rádio que está tocando cair e não voltar, o app toca uma parecida e avisa. Não vale para rádio que nem começou, nem sem internet; dá para desligar em Som — aprovado pelo autor.
 - 2026-12-27 — No tema claro, os botões de vidro são brancos, com luz em volta toda (mais forte no topo) e sombra suave, como no robot-fleet.reui.io. O cinza com luz só no topo parecia afundado — pedido do autor.
+- 2026-12-27 — No celular, o player não tem barra de volume: os botões do aparelho cuidam disso, e o app toca no máximo dele. O tocar cresce e a última linha desce para perto do polegar. Numa janela estreita do computador, o volume continua — aprovado pelo autor.
+- 2026-12-27 — Em Favoritas, um botão de três pontos guarda compartilhar, editar e tirar; lápis e coração cortavam o nome — aprovado pelo autor.
+- 2026-12-27 — Editar rádio tem Cancelar e Salvar no topo, sem X, como nas folhas do iPhone — aprovado pelo autor.
+- 2026-12-27 — Em Configurações, setas duplas marcam lista de escolha; ação que não leva a outra tela não tem seta — aprovado pelo autor.
 
 ## Open questions
 - Tudo que está marcado (assumed).

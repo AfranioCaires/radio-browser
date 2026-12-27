@@ -4,7 +4,7 @@ import { StationCard } from '@/features/stations/components/station-card'
 import { StationGrid } from '@/features/stations/components/station-grid'
 
 import { useFavoritesStore } from '../stores/favorites-store'
-import { EditFavoriteButton } from './edit-favorite-button'
+import { FavoriteMenu } from './favorite-menu'
 import { FavoritesEmpty } from './favorites-empty'
 
 export function FavoritesView() {
@@ -21,7 +21,7 @@ export function FavoritesView() {
             key={station.id}
             station={station}
             queue={favorites}
-            action={<EditFavoriteButton station={station} />}
+            action={<FavoriteMenu station={station} />}
           />
         ))}
       </StationGrid>

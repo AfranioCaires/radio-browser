@@ -69,7 +69,6 @@ export const ptBR = {
   favoritesEmptyBody: 'Toque no coração e elas ficam sempre à mão, aqui.',
   toGetStarted: 'Para começar',
   editStation: 'Editar rádio',
-  editNamed: 'Editar {name}',
   editScope: 'Muda só na sua lista.',
   name: 'Nome',
   streamAddress: 'Endereço da transmissão',
@@ -140,7 +139,7 @@ export const ptBR = {
   shortcutToggle: 'Tocar ou pausar',
   shortcutStep: 'Rádio anterior e próxima',
   shortcutFavorite: 'Favoritar',
-  shortcutShare: 'Compartilhar',
+  share: 'Compartilhar',
   shortcutSearch: 'Buscar',
   hideSidebar: 'Esconder barra lateral',
   showSidebar: 'Mostrar barra lateral',
@@ -209,6 +208,8 @@ export const ptBR = {
   switchWhenOffAir: 'Trocar se sair do ar',
   switchWhenOffAirHint: 'Se não voltar, toca uma parecida.',
   switchedStation: '{name} saiu do ar. Tocando {next}.',
+  moreNamed: 'Mais opções: {name}',
+  removeFromFavorites: 'Tirar das favoritas',
 }
 
 export type MessageKey = keyof typeof ptBR

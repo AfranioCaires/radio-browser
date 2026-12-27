@@ -13,6 +13,8 @@ export interface SheetProps {
   children: ReactNode
   wide?: boolean
   hidesTitle?: boolean
+  /** The form that the sheet edits. It puts Cancel and Save in the header. */
+  formId?: string
 }
 
 export function Sheet(props: SheetProps) {

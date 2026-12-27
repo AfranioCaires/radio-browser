@@ -6,6 +6,7 @@ import { useStationLabels } from '@/features/stations/hooks/use-station-labels'
 import type { Station } from '@/features/stations/lib/station'
 
 import { useEditStationForm } from '../hooks/use-edit-station-form'
+import { EDIT_FORM_ID } from '../lib/edit-form-id'
 
 interface EditStationFormProps {
   station: Station
@@ -18,7 +19,7 @@ export function EditStationForm({ station, onDone }: EditStationFormProps) {
   const form = useEditStationForm(station, onDone)
 
   return (
-    <form noValidate onSubmit={form.submit} className='grid gap-3.5'>
+    <form id={EDIT_FORM_ID} noValidate onSubmit={form.submit} className='grid gap-3.5'>
       <div className='mb-1 flex items-center gap-3.5'>
         <StationArtwork station={station} className='size-14 rounded-[10px]' />
         <div className='min-w-0'>
@@ -51,22 +52,16 @@ export function EditStationForm({ station, onDone }: EditStationFormProps) {
         error={form.errorMessages.homepage}
         onChange={form.change('homepage')}
       />
-      <div className='mt-1.5 flex flex-wrap items-center justify-end gap-2'>
-        {form.canRestore && (
-          <Button
-            variant='link'
-            size='inline'
-            onClick={form.restoreOriginal}
-            className='mr-auto -ml-2'
-          >
-            {t('restoreOriginal')}
-          </Button>
-        )}
-        <Button variant='secondary' onClick={onDone}>
-          {t('cancel')}
+      {form.canRestore && (
+        <Button
+          variant='link'
+          size='inline'
+          onClick={form.restoreOriginal}
+          className='-ml-2 justify-self-start'
+        >
+          {t('restoreOriginal')}
         </Button>
-        <Button type='submit'>{t('save')}</Button>
-      </div>
+      )}
     </form>
   )
 }

@@ -70,7 +70,6 @@ export const es: Messages = {
   favoritesEmptyBody: 'Toca el corazón y las tendrás siempre a mano, aquí.',
   toGetStarted: 'Para empezar',
   editStation: 'Editar radio',
-  editNamed: 'Editar {name}',
   editScope: 'Solo cambia en tu lista.',
   name: 'Nombre',
   streamAddress: 'Dirección de la transmisión',
@@ -141,7 +140,7 @@ export const es: Messages = {
   shortcutToggle: 'Reproducir o pausar',
   shortcutStep: 'Radio anterior y siguiente',
   shortcutFavorite: 'Marcar favorita',
-  shortcutShare: 'Compartir',
+  share: 'Compartir',
   shortcutSearch: 'Buscar',
   hideSidebar: 'Ocultar barra lateral',
   showSidebar: 'Mostrar barra lateral',
@@ -211,4 +210,6 @@ export const es: Messages = {
   switchWhenOffAir: 'Cambiar si deja de emitir',
   switchWhenOffAirHint: 'Si no vuelve, suena una parecida.',
   switchedStation: '{name} dejó de emitir. Suena {next}.',
+  moreNamed: 'Más opciones: {name}',
+  removeFromFavorites: 'Quitar de favoritas',
 }

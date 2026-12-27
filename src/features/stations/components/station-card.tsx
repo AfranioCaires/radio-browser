@@ -15,6 +15,7 @@ interface StationCardProps {
   queue: Station[]
   featured?: boolean
   distanceKm?: number
+  /** Takes the place of the favourite button. */
   action?: ReactNode
 }
 
@@ -68,11 +69,12 @@ export function StationCard({
             {hasFailed ? t('offAir') : details}
           </p>
         </div>
-        {action}
-        <FavoriteButton
-          station={station}
-          className='-mr-2.5 size-10 text-muted-foreground [&_svg]:size-[18px]'
-        />
+        {action ?? (
+          <FavoriteButton
+            station={station}
+            className='-mr-2.5 size-10 text-muted-foreground [&_svg]:size-[18px]'
+          />
+        )}
       </div>
     </article>
   )

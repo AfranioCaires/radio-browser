@@ -70,7 +70,6 @@ export const en: Messages = {
   favoritesEmptyBody: 'Tap the heart and they’re always at hand, right here.',
   toGetStarted: 'To get started',
   editStation: 'Edit station',
-  editNamed: 'Edit {name}',
   editScope: 'Only changes your list.',
   name: 'Name',
   streamAddress: 'Stream address',
@@ -141,7 +140,7 @@ export const en: Messages = {
   shortcutToggle: 'Play or pause',
   shortcutStep: 'Previous and next station',
   shortcutFavorite: 'Favorite',
-  shortcutShare: 'Share',
+  share: 'Share',
   shortcutSearch: 'Search',
   hideSidebar: 'Hide sidebar',
   showSidebar: 'Show sidebar',
@@ -209,4 +208,6 @@ export const en: Messages = {
   switchWhenOffAir: 'Switch when off the air',
   switchWhenOffAirHint: 'If it does not come back, plays a similar one.',
   switchedStation: '{name} went off the air. Playing {next}.',
+  moreNamed: 'More options: {name}',
+  removeFromFavorites: 'Remove from favorites',
 }

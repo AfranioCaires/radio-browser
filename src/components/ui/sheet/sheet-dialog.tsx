@@ -8,6 +8,7 @@ import { IconButton } from '../icon-button'
 import { CLOSE_BUTTON } from './close-button'
 import { useOverlayContainer } from './overlay-container'
 import type { SheetProps } from './sheet'
+import { SHEET_ACTION, SheetFormHeader } from './sheet-form-header'
 
 export function SheetDialog({
   title,
@@ -16,6 +17,7 @@ export function SheetDialog({
   children,
   wide,
   hidesTitle,
+  formId,
 }: SheetProps) {
   const { t } = useTranslation()
   const container = useOverlayContainer((state) => state.container)
@@ -33,34 +35,42 @@ export function SheetDialog({
             wide && 'w-[520px]',
           )}
         >
-          <header
-            className={cn(
-              'flex shrink-0 items-center justify-between py-4 pr-4 pl-5',
-              hidesTitle && 'h-9 p-0',
-            )}
-          >
-            <Dialog.Title
+          {formId ? (
+            <SheetFormHeader
+              formId={formId}
+              cancel={<Dialog.Close className={SHEET_ACTION}>{t('cancel')}</Dialog.Close>}
+              title={<Dialog.Title className='font-semibold'>{title}</Dialog.Title>}
+            />
+          ) : (
+            <header
               className={cn(
-                'text-xl/7 font-semibold tracking-[-0.02em]',
-                hidesTitle && 'sr-only',
+                'flex shrink-0 items-center justify-between py-4 pr-4 pl-5',
+                hidesTitle && 'h-9 p-0',
               )}
             >
-              {title}
-            </Dialog.Title>
-            <Dialog.Close
-              render={
-                <IconButton
-                  label={t('close')}
-                  className={cn(
-                    CLOSE_BUTTON,
-                    hidesTitle && 'absolute top-4 right-4 z-10',
-                  )}
-                />
-              }
-            >
-              <X />
-            </Dialog.Close>
-          </header>
+              <Dialog.Title
+                className={cn(
+                  'text-xl/7 font-semibold tracking-[-0.02em]',
+                  hidesTitle && 'sr-only',
+                )}
+              >
+                {title}
+              </Dialog.Title>
+              <Dialog.Close
+                render={
+                  <IconButton
+                    label={t('close')}
+                    className={cn(
+                      CLOSE_BUTTON,
+                      hidesTitle && 'absolute top-4 right-4 z-10',
+                    )}
+                  />
+                }
+              >
+                <X />
+              </Dialog.Close>
+            </header>
+          )}
           <div className='min-h-0 overflow-y-auto overscroll-contain px-5 pb-5'>
             {children}
           </div>
