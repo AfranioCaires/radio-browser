@@ -1,30 +1,23 @@
-import * as React from "react"
-import * as TooltipPrimitive from "@radix-ui/react-tooltip"
+import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip'
+import type { ReactElement } from 'react'
 
-import { cn } from "@/lib/utils"
+interface TooltipProps {
+  text: string
+  disabled?: boolean
+  children: ReactElement
+}
 
-const TooltipProvider = TooltipPrimitive.Provider
-
-const Tooltip = TooltipPrimitive.Root
-
-const TooltipTrigger = TooltipPrimitive.Trigger
-
-const TooltipContent = React.forwardRef<
-  React.ElementRef<typeof TooltipPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>
->(({ className, sideOffset = 4, ...props }, ref) => (
-  <TooltipPrimitive.Portal>
-    <TooltipPrimitive.Content
-      ref={ref}
-      sideOffset={sideOffset}
-      className={cn(
-        "z-50 overflow-hidden rounded-md bg-primary px-3 py-1.5 text-xs text-primary-foreground animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
-        className
-      )}
-      {...props}
-    />
-  </TooltipPrimitive.Portal>
-))
-TooltipContent.displayName = TooltipPrimitive.Content.displayName
-
-export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider }
+export function Tooltip({ text, disabled, children }: TooltipProps) {
+  return (
+    <TooltipPrimitive.Root disabled={disabled}>
+      <TooltipPrimitive.Trigger delay={150} render={children} />
+      <TooltipPrimitive.Portal>
+        <TooltipPrimitive.Positioner sideOffset={6} collisionPadding={8} className='z-50'>
+          <TooltipPrimitive.Popup className='max-w-80 origin-(--transform-origin) rounded-lg bg-primary px-2.5 py-1.5 text-[13px]/[18px] text-primary-foreground shadow-floating transition-[scale,opacity] duration-150 ease-out data-ending-style:opacity-0 data-instant:transition-none data-starting-style:scale-[0.97] data-starting-style:opacity-0'>
+            {text}
+          </TooltipPrimitive.Popup>
+        </TooltipPrimitive.Positioner>
+      </TooltipPrimitive.Portal>
+    </TooltipPrimitive.Root>
+  )
+}

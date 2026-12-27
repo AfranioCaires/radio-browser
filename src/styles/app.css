@@ -1,0 +1,258 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter/opsz.css';
+
+:root {
+  color-scheme: dark;
+
+  --background: light-dark(hsl(0 0% 100%), hsl(0 0% 4%));
+  --foreground: light-dark(hsl(0 0% 9%), hsl(0 0% 96%));
+  --muted: light-dark(hsl(0 0% 95%), hsl(0 0% 11%));
+  --muted-hover: light-dark(hsl(0 0% 91%), hsl(0 0% 15%));
+  --muted-foreground: light-dark(hsl(0 0% 40%), hsl(0 0% 64%));
+  --surface: light-dark(hsl(0 0% 100%), hsl(0 0% 8%));
+  --panel: light-dark(hsl(0 0% 98%), hsl(0 0% 10%));
+  --sidebar: light-dark(hsl(0 0% 100% / 0.3), hsl(0 0% 12% / 0.3));
+  --border: light-dark(hsl(0 0% 90%), hsl(0 0% 14%));
+  --primary: light-dark(hsl(0 0% 9%), hsl(0 0% 96%));
+  --primary-foreground: light-dark(hsl(0 0% 100%), hsl(0 0% 7%));
+  --shade: light-dark(hsl(0 0% 100% / 0.66), hsl(0 0% 0% / 0.58));
+  --glass: light-dark(hsl(0 0% 0% / 0.07), hsl(0 0% 100% / 0.1));
+  --glass-hover: light-dark(hsl(0 0% 0% / 0.12), hsl(0 0% 100% / 0.16));
+  --soft: light-dark(hsl(0 0% 0% / 0.66), hsl(0 0% 100% / 0.8));
+  --bar: light-dark(hsl(0 0% 100% / 0.5), hsl(0 0% 11% / 0.5));
+  --menu: light-dark(hsl(0 0% 100% / 0.7), hsl(0 0% 6% / 0.68));
+  --rail: light-dark(hsl(0 0% 0% / 0.18), hsl(0 0% 100% / 0.24));
+  --scrim: light-dark(hsl(0 0% 0% / 0.36), hsl(0 0% 0% / 0.6));
+  --segment: light-dark(hsl(0 0% 100%), hsl(0 0% 32%));
+  --switch: light-dark(hsl(135 59% 49%), hsl(135 64% 50%));
+  --danger: light-dark(hsl(4 74% 42%), hsl(4 90% 70%));
+  --glass-selected: light-dark(hsl(0 0% 0% / 0.16), hsl(0 0% 100% / 0.26));
+  --rim:
+    inset 1px 1px 0 light-dark(hsl(0 0% 100% / 0.95), hsl(0 0% 100% / 0.12)),
+    inset -1px -1px 0 light-dark(hsl(0 0% 100% / 0.55), hsl(0 0% 100% / 0.04));
+  --floating-shadow: 0 24px 64px -16px light-dark(hsl(0 0% 0% / 0.28), hsl(0 0% 0% / 0.6));
+
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --dock: calc(124px + var(--safe-bottom));
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='auto'] {
+  color-scheme: light dark;
+}
+
+@theme inline {
+  --breakpoint-*: initial;
+  --breakpoint-md: 701px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1240px;
+
+  --container-*: initial;
+  --container-grid-4: 660px;
+  --container-grid-5: 890px;
+  --container-heading-row: 720px;
+  --container-bar-actions: 480px;
+  --container-bar-volume: 680px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-hover: var(--muted-hover);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-sidebar: var(--sidebar);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-shade: var(--shade);
+  --color-glass: var(--glass);
+  --color-glass-hover: var(--glass-hover);
+  --color-glass-selected: var(--glass-selected);
+  --color-soft: var(--soft);
+  --color-bar: var(--bar);
+  --color-menu: var(--menu);
+  --color-rail: var(--rail);
+  --color-scrim: var(--scrim);
+  --color-segment: var(--segment);
+  --color-switch: var(--switch);
+  --color-danger: var(--danger);
+
+  --shadow-floating: var(--floating-shadow);
+  --radius-panel: 18px;
+  --shadow-rim: var(--rim);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-elastic: linear(
+    0,
+    0.35 9%,
+    0.94 20%,
+    1.18 29%,
+    1.2 34%,
+    1.06 46%,
+    0.98 56%,
+    0.97 63%,
+    1 78%,
+    1
+  );
+
+  --animate-bars: bars 0.9s ease-in-out infinite;
+  --animate-breathe: breathe 1.4s ease-in-out infinite;
+  --animate-ripple: ripple 2.4s var(--ease-out) infinite;
+
+  @keyframes bars {
+    0%,
+    100% {
+      transform: scaleY(0.35);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes breathe {
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes ripple {
+    from {
+      opacity: 0.6;
+      transform: none;
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.75);
+    }
+  }
+}
+
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
+@utility pressable {
+  touch-action: manipulation;
+  transition:
+    scale 160ms var(--ease-out),
+    background-color 150ms ease,
+    color 150ms ease,
+    opacity 150ms ease;
+
+  &:active {
+    scale: 0.97;
+  }
+}
+
+/* Barely lit and never black: the colour comes from the station glow behind the glass. */
+@utility glass-surface {
+  --glass-fill: var(--bar);
+  --glass-frost: 48px;
+  --glass-saturation: 1.1;
+  --glass-shadow: 0 0 6px hsl(0 0% 0% / 0.05);
+
+  background-color: var(--glass-fill);
+  backdrop-filter: blur(var(--glass-frost)) saturate(var(--glass-saturation));
+  box-shadow: var(--rim), var(--glass-shadow);
+}
+
+@utility glass-menu {
+  --glass-fill: var(--menu);
+  --glass-frost: 36px;
+  --glass-shadow: 0 12px 36px -12px light-dark(hsl(0 0% 0% / 0.18), hsl(0 0% 0% / 0.4));
+}
+
+@utility glass-panel {
+  --glass-fill: var(--sidebar);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 99px;
+    background: var(--rail) content-box;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: var(--rail) transparent;
+      scrollbar-width: thin;
+    }
+  }
+
+  body {
+    @apply bg-background font-sans text-[15px]/[22px] tracking-[-0.006em] text-foreground antialiased;
+  }
+
+  button {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+  }
+
+  input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  /* Below 16px, Safari on iPhone zooms the page when a field gets focus. */
+  @media (pointer: coarse) {
+    input {
+      font-size: 16px !important;
+    }
+  }
+}
+
+@media (min-width: 701px) {
+  :root {
+    --dock: 74px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition-property: opacity, visibility !important;
+    transition-duration: 200ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root {
+    --bar: var(--surface);
+    --menu: var(--surface);
+    --sidebar: var(--panel);
+    --muted-foreground: var(--foreground);
+    --soft: var(--foreground);
+  }
+}
