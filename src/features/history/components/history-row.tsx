@@ -25,7 +25,8 @@ export function HistoryRow({ entry, queue }: HistoryRowProps) {
     <li className='group/row relative -mx-4 overflow-x-clip px-4 md:-mx-3 md:px-3'>
       <SwipeRemoveButton
         label={row.removeLabel}
-        isVisible={row.offset < 0}
+        reveal={row.reveal}
+        isDragging={row.isDragging}
         onClick={row.remove}
       />
       <div
@@ -34,7 +35,7 @@ export function HistoryRow({ entry, queue }: HistoryRowProps) {
         className={cn(
           'relative -mx-4 flex h-19 touch-pan-y items-center gap-3.5 rounded-[22px] px-4 after:absolute after:right-4 after:bottom-0 after:left-[86px] after:h-px after:bg-border group-last/row:after:hidden md:-mx-3 md:h-17 md:rounded-xl md:px-3 md:after:right-3 md:after:left-[74px] md:hover:bg-glass md:hover:after:hidden',
           !row.isDragging &&
-            'transition-[translate] duration-300 ease-drawer motion-reduce:transition-none',
+            'transition-[translate] duration-300 ease-drawer motion-reduce:transition-none pointer-coarse:transition-[translate,background-color]',
           row.offset < 0 && 'bg-glass after:hidden',
         )}
       >
