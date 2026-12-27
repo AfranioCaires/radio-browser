@@ -1,54 +1,47 @@
-import { Drawer } from '@base-ui/react/drawer'
 import { ChevronDown } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { Drawer } from 'vaul'
 
 import { IconButton } from '@/components/ui/icon-button'
 import { DragHandle } from '@/components/ui/sheet/drag-handle'
+import { useDrawerFocus } from '@/components/ui/sheet/use-drawer-focus'
 import { useTranslation } from '@/features/i18n/hooks/use-translation'
-import { useOverlayStore } from '@/features/shell/stores/overlay-store'
 import { StationBackdrop } from '@/features/stations/components/station-backdrop'
 import type { Station } from '@/features/stations/lib/station'
 
+import { useNowPlaying } from '../hooks/use-now-playing'
 import { NowPlayingContent } from './now-playing-content'
 
-interface NowPlayingProps {
-  station: Station | null
-  children: ReactNode
-}
-
-export function NowPlaying({ station, children }: NowPlayingProps) {
+export function NowPlaying({ station }: { station: Station | null }) {
   const { t } = useTranslation()
-  const { isNowPlayingOpen, setNowPlayingOpen } = useOverlayStore()
+  const focus = useDrawerFocus()
+  const { isOpen, setOpen, setContainer, keepOpenForLayerAbove } = useNowPlaying(station)
 
   return (
-    <Drawer.Root
-      open={isNowPlayingOpen && station !== null}
-      onOpenChange={setNowPlayingOpen}
-    >
+    <Drawer.Root open={isOpen} onOpenChange={setOpen}>
       <Drawer.Portal>
-        <Drawer.Viewport className='fixed inset-0 z-30'>
-          <Drawer.Popup
-            aria-label={t('nowPlaying')}
-            className='relative isolate grid h-full translate-y-(--drawer-swipe-movement-y) grid-rows-[64px_minmax(0,1fr)] overflow-hidden bg-background text-foreground scheme-dark transition-transform duration-500 ease-drawer outline-none data-ending-style:translate-y-full data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-starting-style:translate-y-full data-swiping:duration-0'
-          >
-            {station && (
-              <>
-                <StationBackdrop key={station.id} station={station} className='-z-10' />
-                <DragHandle />
-                <Drawer.Close
-                  render={
-                    <IconButton label={t('close')} className='mx-3 mt-2.5 max-md:mt-4' />
-                  }
-                >
+        <Drawer.Content
+          aria-describedby={undefined}
+          {...focus}
+          onEscapeKeyDown={keepOpenForLayerAbove}
+          onPointerDownOutside={(event) => event.preventDefault()}
+          className='fixed inset-0 z-30 outline-none'
+        >
+          <Drawer.Title className='sr-only'>{t('nowPlaying')}</Drawer.Title>
+          {station && (
+            <div className='relative isolate grid h-full grid-rows-[64px_minmax(0,1fr)] bg-background text-foreground scheme-dark shadow-[0_48px_0_var(--background)]'>
+              <StationBackdrop key={station.id} station={station} className='-z-10' />
+              <DragHandle />
+              <Drawer.Close asChild>
+                <IconButton label={t('close')} className='mx-3 mt-2.5 max-md:mt-4'>
                   <ChevronDown />
-                </Drawer.Close>
-                <NowPlayingContent station={station} />
-              </>
-            )}
-          </Drawer.Popup>
-        </Drawer.Viewport>
+                </IconButton>
+              </Drawer.Close>
+              <NowPlayingContent station={station} />
+            </div>
+          )}
+          <div ref={setContainer} data-vaul-no-drag />
+        </Drawer.Content>
       </Drawer.Portal>
-      {children}
     </Drawer.Root>
   )
 }

@@ -5,14 +5,16 @@ import { useTranslation } from '@/features/i18n/hooks/use-translation'
 import { cn } from '@/lib/cn'
 
 import { IconButton } from '../icon-button'
+import { useOverlayContainer } from './overlay-container'
 import type { SheetProps } from './sheet'
 
 export function SheetDialog({ title, open, onOpenChange, children, wide }: SheetProps) {
   const { t } = useTranslation()
+  const container = useOverlayContainer((state) => state.container)
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Portal>
+      <Dialog.Portal container={container ?? undefined}>
         <Dialog.Backdrop
           forceRender
           className='fixed inset-0 z-40 bg-scrim transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0'

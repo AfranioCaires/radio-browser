@@ -1,5 +1,6 @@
 import { Popover } from '@base-ui/react/popover'
 
+import { useOverlayContainer } from '../sheet/overlay-container'
 import type { OptionPickerSurfaceProps } from './option-picker-surface'
 
 export function OptionPickerPopover({
@@ -9,10 +10,12 @@ export function OptionPickerPopover({
   onOpenChange,
   children,
 }: OptionPickerSurfaceProps) {
+  const container = useOverlayContainer((state) => state.container)
+
   return (
     <Popover.Root open={open} onOpenChange={onOpenChange}>
       <Popover.Trigger render={trigger} />
-      <Popover.Portal>
+      <Popover.Portal container={container ?? undefined}>
         <Popover.Positioner
           align='start'
           sideOffset={8}

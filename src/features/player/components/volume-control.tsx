@@ -35,6 +35,7 @@ export function VolumeControl({ large = false }: { large?: boolean }) {
       >
         <Slider.Control
           ref={volume.trackRef}
+          data-vaul-no-drag
           onPointerDown={volume.onPointerDown}
           className='flex h-8 cursor-pointer touch-none items-center'
         >

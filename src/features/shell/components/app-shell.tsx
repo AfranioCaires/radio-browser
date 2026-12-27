@@ -56,9 +56,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       )}
       {!isDocked && player}
       <TabBar hasPlayer={station !== null} />
-      <NowPlaying station={station}>
-        <SheetHost />
-      </NowPlaying>
+      <NowPlaying station={station} />
+      <SheetHost />
       <Toaster />
     </div>
   )
