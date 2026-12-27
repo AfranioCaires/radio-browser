@@ -1,0 +1,39 @@
+import { useEffect } from 'react'
+
+import { useFavoritesStore } from '@/features/favorites/stores/favorites-store'
+import { usePlayerPreferences } from '@/features/player/hooks/use-player-preferences'
+import { usePlayerStore } from '@/features/player/stores/player-store'
+import { useButtonHaptics } from '@/features/settings/hooks/use-button-haptics'
+import { useSettings } from '@/features/settings/hooks/use-settings'
+import { useSongLookup } from '@/features/songs/hooks/use-song-lookup'
+import { useIsMobile } from '@/hooks/use-is-mobile'
+import { useMediaQuery } from '@/hooks/use-media-query'
+
+import { getPlayerLayout } from '../lib/player-layout'
+import { useKeyboardShortcuts } from './use-keyboard-shortcuts'
+import { useNavigation } from './use-navigation'
+import { useServiceWorker } from './use-service-worker'
+
+const FITS_PANEL = '(min-width: 1100px)'
+
+export function useAppShell() {
+  const { settings } = useSettings()
+  const { isFloating, isSidebarOpen, focusSearch, toggleSidebar } = useNavigation()
+  const isMobile = useIsMobile()
+  const fitsPanel = useMediaQuery(FITS_PANEL)
+  const station = usePlayerStore((state) => state.station)
+
+  useEffect(() => useFavoritesStore.getState().load(), [])
+  usePlayerPreferences()
+  useButtonHaptics()
+  const { openSong } = useSongLookup(station)
+  useKeyboardShortcuts({ openSong, focusSearch, toggleSidebar })
+  useServiceWorker()
+
+  return {
+    station,
+    isFloating,
+    isSidebarOpen,
+    playerLayout: getPlayerLayout(settings, { isMobile, fitsPanel }),
+  }
+}
