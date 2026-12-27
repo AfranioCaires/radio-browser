@@ -15,7 +15,7 @@ export function MissingSong({ onRetry }: { onRetry: () => void }) {
       <p className='mt-1 mb-5 max-w-[30ch] text-muted-foreground'>
         {t('songMissingBody')}
       </p>
-      <Button variant='secondary' onClick={onRetry} className='rounded-full shadow-rim'>
+      <Button variant='secondary' onClick={onRetry} className='rounded-full glass-button'>
         {t('tryAgain')}
       </Button>
     </div>

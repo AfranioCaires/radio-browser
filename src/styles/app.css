@@ -34,10 +34,6 @@
   --rim:
     inset 1px 1px 0 light-dark(hsl(0 0% 100% / 0.95), hsl(0 0% 100% / 0.12)),
     inset -1px -1px 0 light-dark(hsl(0 0% 100% / 0.55), hsl(0 0% 100% / 0.04));
-  /* On a light page an even rim reads as a white outline, so only the top keeps the light. */
-  --button-rim:
-    inset 1px 1px 0 light-dark(hsl(0 0% 100% / 0.95), hsl(0 0% 100% / 0.12)),
-    inset -1px -1px 0 light-dark(hsl(0 0% 100% / 0.12), hsl(0 0% 100% / 0.04));
   --floating-shadow: 0 24px 64px -16px light-dark(hsl(0 0% 0% / 0.28), hsl(0 0% 0% / 0.6));
 
   --safe-top: env(safe-area-inset-top, 0px);
@@ -101,7 +97,6 @@
 
   --shadow-floating: var(--floating-shadow);
   --radius-panel: 18px;
-  --shadow-rim: var(--button-rim);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -172,6 +167,16 @@
   backdrop-filter: blur(var(--glass-frost)) saturate(var(--glass-saturation))
     brightness(var(--glass-brightness));
   box-shadow: var(--glass-rim), var(--glass-shadow);
+}
+
+/* Grey glass looks sunken on a light page, so buttons use white glass there. */
+@utility glass-button {
+  --glass: light-dark(hsl(0 0% 100% / 0.45), hsl(0 0% 100% / 0.1));
+  --glass-hover: light-dark(hsl(0 0% 100% / 0.8), hsl(0 0% 100% / 0.16));
+  box-shadow:
+    var(--rim),
+    0 0 0 0.5px light-dark(hsl(0 0% 0% / 0.06), transparent),
+    0 1px 6px light-dark(hsl(0 0% 0% / 0.09), transparent);
 }
 
 @utility glass-menu {

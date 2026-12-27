@@ -96,6 +96,9 @@ Celular (390 px) e computador (1280 px). WCAG AA. Tema claro, escuro e do sistem
 - 2026-12-27 — Linhas da lista e a parte selecionada do seletor são transparentes e pegam a cor da rádio, como o `separator` da Apple. O seletor não tem luz no topo: a Apple não usa vidro em cima do conteúdo.
 - 2026-12-27 — Músicas achadas se apagam como as rádios: deslizando no celular, pelo X no computador.
 - 2026-12-27 — O fundo com a cor da rádio pode ser desligado em Aparência; aí ele fica liso no app inteiro — pedido do autor.
+- 2026-12-27 — "Para você" é uma fileira só, abaixo dos filtros, com rádios dos três gêneros mais ouvidos no histórico, sem as já ouvidas nem as favoritas. Some ao buscar ou filtrar. A lista de abertura passa a ter o título "Descobrir" — aprovado pelo autor.
+- 2026-12-27 — Se a rádio que está tocando cair e não voltar, o app toca uma parecida e avisa. Não vale para rádio que nem começou, nem sem internet; dá para desligar em Som — aprovado pelo autor.
+- 2026-12-27 — No tema claro, os botões de vidro são brancos, com luz em volta toda (mais forte no topo) e sombra suave, como no robot-fleet.reui.io. O cinza com luz só no topo parecia afundado — pedido do autor.
 
 ## Open questions
 - Tudo que está marcado (assumed).

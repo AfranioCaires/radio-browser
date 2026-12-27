@@ -15,7 +15,7 @@ export function SurpriseButton() {
       label={t('surpriseMe')}
       aria-busy={isDrawing}
       onClick={() => !isDrawing && surprise()}
-      className='relative size-9 bg-glass shadow-rim after:absolute after:-inset-1 hover:bg-glass-hover [&_svg]:size-[18px]'
+      className='relative size-9 bg-glass glass-button after:absolute after:-inset-1 hover:bg-glass-hover [&_svg]:size-[18px]'
     >
       <Shuffle className={cn(isDrawing && 'animate-breathe')} />
     </IconButton>

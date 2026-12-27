@@ -25,7 +25,7 @@ export function FiltersButton({ activeCount }: { activeCount: number }) {
           aria-label={activeCount ? `${t('filters')}: ${activeCount}` : t('filters')}
           title={t('filters')}
           className={cn(
-            'relative flex h-9 shrink-0 pressable items-center gap-1.5 rounded-full bg-glass px-3 tabular-nums shadow-rim outline-offset-2 after:absolute after:-inset-1 hover:bg-glass-hover aria-expanded:bg-glass-hover',
+            'relative flex h-9 shrink-0 pressable items-center gap-1.5 rounded-full bg-glass px-3 tabular-nums glass-button outline-offset-2 after:absolute after:-inset-1 hover:bg-glass-hover aria-expanded:bg-glass-hover',
             activeCount > 0 && 'bg-glass-selected font-medium',
           )}
         >

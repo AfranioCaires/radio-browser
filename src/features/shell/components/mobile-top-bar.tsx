@@ -12,11 +12,11 @@ export function MobileTopBar() {
 
   return (
     <div className='mb-5 flex gap-2.5 md:hidden'>
-      <SearchField className='h-11 min-w-0 flex-1 shadow-rim' />
+      <SearchField className='h-11 min-w-0 flex-1 glass-button' />
       <IconButton
         label={t('settings')}
         onClick={() => openSheet({ type: 'settings' })}
-        className='bg-glass shadow-rim hover:bg-glass-hover'
+        className='bg-glass glass-button hover:bg-glass-hover'
       >
         <Settings />
       </IconButton>

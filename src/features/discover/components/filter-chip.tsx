@@ -31,7 +31,7 @@ export function FilterChip({
   return (
     <span
       className={cn(
-        'flex h-9 shrink-0 items-center rounded-full bg-glass whitespace-nowrap shadow-rim outline-offset-2 outline-foreground has-[[aria-expanded]:focus-visible]:outline-2',
+        'flex h-9 shrink-0 items-center rounded-full bg-glass whitespace-nowrap glass-button outline-offset-2 outline-foreground has-[[aria-expanded]:focus-visible]:outline-2',
         isChanged && 'bg-glass-selected font-medium',
       )}
     >

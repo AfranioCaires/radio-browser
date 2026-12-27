@@ -31,7 +31,7 @@ export function HistoryView() {
               variant='secondary'
               size='sm'
               onClick={clear}
-              className='rounded-full shadow-rim'
+              className='rounded-full glass-button'
             >
               {t('clearHistory')}
             </Button>

@@ -11,7 +11,7 @@ export function DiscoverFilters() {
   const { activeCount } = useMoreFilters()
 
   return (
-    <div className='flex shrink-0 scrollbar-none gap-2 max-md:-mx-4 max-md:overflow-x-auto max-md:px-4 max-md:py-1'>
+    <div className='flex shrink-0 scrollbar-none gap-2 max-md:-mx-4 max-md:-my-1 max-md:overflow-x-auto max-md:px-4 max-md:py-2'>
       <FiltersButton activeCount={activeCount} />
       <FilterChip
         {...country}

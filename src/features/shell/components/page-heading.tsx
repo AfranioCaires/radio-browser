@@ -33,7 +33,7 @@ export function PageHeading({ title, action, children }: PageHeadingProps) {
         <IconButton
           label={t('settings')}
           onClick={() => openSheet({ type: 'settings' })}
-          className='relative size-9 bg-glass shadow-rim after:absolute after:-inset-1 hover:bg-glass-hover max-md:hidden [&_svg]:size-[18px]'
+          className='relative size-9 bg-glass glass-button after:absolute after:-inset-1 hover:bg-glass-hover max-md:hidden [&_svg]:size-[18px]'
         >
           <Settings />
         </IconButton>
