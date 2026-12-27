@@ -1,5 +1,3 @@
-import { ChevronRight } from 'lucide-react'
-
 import { cn } from '@/lib/cn'
 
 import { settingsRowStyles } from './settings-row-styles'
@@ -23,7 +21,6 @@ export function SettingsAction({ label, hint, onClick }: SettingsActionProps) {
           <span className='block text-[13px]/[18px] text-muted-foreground'>{hint}</span>
         )}
       </span>
-      <ChevronRight className='size-4 shrink-0 text-muted-foreground' />
     </button>
   )
 }

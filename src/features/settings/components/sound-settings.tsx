@@ -20,7 +20,7 @@ export function SoundSettings() {
         <button
           type='button'
           onClick={() => playFadeExample(settings.fadeSound)}
-          className='-ml-1.5 h-7 pressable rounded-md px-1.5 text-[13px] underline underline-offset-3'
+          className='-ml-1.5 h-7 pressable rounded-md px-1.5 text-[13px] font-medium'
         >
           {t('hearExample')}
         </button>

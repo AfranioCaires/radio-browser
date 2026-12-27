@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react'
+import { ChevronsUpDown } from 'lucide-react'
 
 import type { Option } from '@/components/ui/option-picker/option'
 import { OptionPicker } from '@/components/ui/option-picker/option-picker'
@@ -38,7 +38,7 @@ export function SettingsPicker({
             className='-mr-2 flex h-11 shrink-0 pressable items-center gap-1.5 rounded-[10px] px-2 text-muted-foreground hover:bg-glass'
           >
             {selected}
-            <ChevronDown className='size-4' />
+            <ChevronsUpDown className='size-3.5' />
           </button>
         }
       />
