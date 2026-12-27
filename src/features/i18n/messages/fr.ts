@@ -207,4 +207,9 @@ export const fr: Messages = {
   songsCleared: 'Titres effacés',
   stationColor: 'Fond aux couleurs de la radio',
   stationColorHint: 'Désactivé, le fond reste uni.',
+  forYou: 'Pour vous',
+  forYouHint: 'D’après vos écoutes',
+  switchWhenOffAir: 'Changer si la radio s’arrête',
+  switchWhenOffAirHint: 'Si elle ne revient pas, une radio similaire prend le relais.',
+  switchedStation: '{name} n’émet plus. Lecture de {next}.',
 }

@@ -15,6 +15,17 @@ const GENRE_TAGS: Record<string, string[]> = {
   sports: ['sports', 'esportes', 'futebol'],
 }
 
+const GENRE_BY_TAG = new Map(
+  Object.entries(GENRE_TAGS).flatMap(([genre, tags]) => tags.map((tag) => [tag, genre])),
+)
+
+export function getMainGenre(tags: string[]) {
+  const names = tags.map((tag) => tag.toLowerCase())
+  const known = names.find((tag) => GENRE_BY_TAG.has(tag))
+
+  return (known && GENRE_BY_TAG.get(known)) ?? names[0]
+}
+
 export function getGenreTags(genre: string) {
   return GENRE_TAGS[genre] ?? [genre]
 }

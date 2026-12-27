@@ -206,4 +206,9 @@ export const es: Messages = {
   songsCleared: 'Canciones borradas',
   stationColor: 'Fondo con el color de la radio',
   stationColorHint: 'Si lo desactivas, el fondo queda liso.',
+  forYou: 'Para ti',
+  forYouHint: 'Según lo que has escuchado',
+  switchWhenOffAir: 'Cambiar si deja de emitir',
+  switchWhenOffAirHint: 'Si no vuelve, suena una parecida.',
+  switchedStation: '{name} dejó de emitir. Suena {next}.',
 }

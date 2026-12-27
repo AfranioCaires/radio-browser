@@ -204,6 +204,11 @@ export const ptBR = {
   songsCleared: 'Músicas apagadas',
   stationColor: 'Fundo com a cor da rádio',
   stationColorHint: 'Desligado, o fundo fica liso.',
+  forYou: 'Para você',
+  forYouHint: 'Pelo que você anda ouvindo',
+  switchWhenOffAir: 'Trocar se sair do ar',
+  switchWhenOffAirHint: 'Se não voltar, toca uma parecida.',
+  switchedStation: '{name} saiu do ar. Tocando {next}.',
 }
 
 export type MessageKey = keyof typeof ptBR

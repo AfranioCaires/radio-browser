@@ -208,4 +208,9 @@ export const de: Messages = {
   songsCleared: 'Songs gelöscht',
   stationColor: 'Hintergrund in Senderfarbe',
   stationColorHint: 'Ausgeschaltet bleibt der Hintergrund einfarbig.',
+  forYou: 'Für dich',
+  forYouHint: 'Nach dem, was du gehört hast',
+  switchWhenOffAir: 'Wechseln bei Sendeausfall',
+  switchWhenOffAirHint: 'Kommt er nicht zurück, läuft ein ähnlicher Sender.',
+  switchedStation: '{name} sendet nicht mehr. Jetzt läuft {next}.',
 }

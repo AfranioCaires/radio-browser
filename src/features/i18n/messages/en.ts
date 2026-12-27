@@ -204,4 +204,9 @@ export const en: Messages = {
   songsCleared: 'Songs cleared',
   stationColor: 'Station color in the background',
   stationColorHint: 'When off, the background is plain.',
+  forYou: 'For you',
+  forYouHint: 'Based on what you have been playing',
+  switchWhenOffAir: 'Switch when off the air',
+  switchWhenOffAirHint: 'If it does not come back, plays a similar one.',
+  switchedStation: '{name} went off the air. Playing {next}.',
 }

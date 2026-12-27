@@ -10,13 +10,16 @@ import { NEARBY } from '../lib/discover-search'
 import { getDiscoverTitle } from '../lib/discover-title'
 import { DiscoverFilters } from './discover-filters'
 import { NearbyNotice } from './nearby-notice'
+import { Recommendations } from './recommendations'
 import { StationResults } from './station-results'
 import { SurpriseButton } from './surprise-button'
 
 export function DiscoverView() {
   const { t, locale } = useTranslation()
   const query = useDiscoverQuery()
-  const isNearby = useSearch({ from: '/' }).country === NEARBY
+  const search = useSearch({ from: '/' })
+  const isNearby = search.country === NEARBY
+  const isHome = Object.values(search).every((value) => !value)
   const isOnline = useOnlineStatus()
 
   if (!isOnline) {
@@ -28,14 +31,19 @@ export function DiscoverView() {
     )
   }
 
+  const title = getDiscoverTitle(query, t, locale, isNearby)
+
   return (
     <>
-      <PageHeading
-        title={getDiscoverTitle(query, t, locale, isNearby)}
-        action={<SurpriseButton />}
-      >
+      <PageHeading title={isHome ? t('discover') : title} action={<SurpriseButton />}>
         <DiscoverFilters />
       </PageHeading>
+      {isHome && (
+        <>
+          <Recommendations />
+          <h2 className='mb-3 text-xl/7 font-semibold tracking-[-0.02em]'>{title}</h2>
+        </>
+      )}
       {isNearby && !query.near ? <NearbyNotice /> : <StationResults query={query} />}
     </>
   )
