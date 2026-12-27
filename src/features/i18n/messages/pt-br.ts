@@ -202,6 +202,8 @@ export const ptBR = {
   songsEmptyTitle: 'Nenhuma música ainda',
   songsEmptyBody: 'Toque na nota musical do player para descobrir o que está tocando.',
   songsCleared: 'Músicas apagadas',
+  stationColor: 'Fundo com a cor da rádio',
+  stationColorHint: 'Desligado, o fundo fica liso.',
 }
 
 export type MessageKey = keyof typeof ptBR

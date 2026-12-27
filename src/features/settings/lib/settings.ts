@@ -11,6 +11,7 @@ export type Theme = (typeof THEMES)[number]
 
 export const settingsSchema = z.object({
   theme: z.enum(THEMES).catch('dark'),
+  stationColor: z.boolean().catch(true),
   locale: z.enum(LOCALES).catch(DEFAULT_LOCALE),
   homeCountry: z
     .string()

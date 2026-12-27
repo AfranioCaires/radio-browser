@@ -205,4 +205,6 @@ export const fr: Messages = {
   songsEmptyTitle: 'Aucun titre pour l’instant',
   songsEmptyBody: 'Touchez la note de musique du lecteur pour savoir ce qui passe.',
   songsCleared: 'Titres effacés',
+  stationColor: 'Fond aux couleurs de la radio',
+  stationColorHint: 'Désactivé, le fond reste uni.',
 }

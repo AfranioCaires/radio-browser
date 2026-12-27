@@ -206,4 +206,6 @@ export const de: Messages = {
   songsEmptyTitle: 'Noch keine Songs',
   songsEmptyBody: 'Tippe im Player auf die Note, um zu erfahren, was gerade läuft.',
   songsCleared: 'Songs gelöscht',
+  stationColor: 'Hintergrund in Senderfarbe',
+  stationColorHint: 'Ausgeschaltet bleibt der Hintergrund einfarbig.',
 }

@@ -23,3 +23,10 @@ it('changes and saves the navigation and the player placement', async () => {
     '"navigation":"floating","playerPlacement":"side"',
   )
 })
+
+it('turns the station colour off', async () => {
+  render(<AppearanceSettings />, { wrapper: TestProviders })
+  await userEvent.click(screen.getByRole('switch', { name: /Fundo com a cor/ }))
+
+  expect(decodeURIComponent(document.cookie)).toContain('"stationColor":false')
+})

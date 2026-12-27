@@ -204,4 +204,6 @@ export const es: Messages = {
   songsEmptyTitle: 'Aún no hay canciones',
   songsEmptyBody: 'Toca la nota musical del reproductor para saber qué está sonando.',
   songsCleared: 'Canciones borradas',
+  stationColor: 'Fondo con el color de la radio',
+  stationColorHint: 'Si lo desactivas, el fondo queda liso.',
 }

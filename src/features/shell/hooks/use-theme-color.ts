@@ -4,21 +4,15 @@ import { useStationTint } from '@/features/stations/hooks/use-station-tint'
 import { useIsMobile } from '@/hooks/use-is-mobile'
 
 import { getThemeColor, type Scheme } from '../lib/theme-color'
-import { useOverlayStore } from '../stores/overlay-store'
 
 export function useThemeColor() {
-  const { theme } = useSettings().settings
+  const { theme, stationColor } = useSettings().settings
   const isMobile = useIsMobile()
   const station = usePlayerStore((state) => state.station)
-  const isPlayerOpen = useOverlayStore((state) => state.isNowPlayingOpen)
-  const tint = useStationTint(isMobile ? station : null)
+  const tint = useStationTint(isMobile && stationColor ? station : null)
 
-  const getColor = (system: Scheme) => {
-    // The open player is always dark.
-    if (isPlayerOpen && station) return getThemeColor('dark', tint)
-
-    return getThemeColor(theme === 'auto' ? system : theme, tint)
-  }
+  const getColor = (system: Scheme) =>
+    getThemeColor(theme === 'auto' ? system : theme, tint)
 
   return { light: getColor('light'), dark: getColor('dark') }
 }

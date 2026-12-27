@@ -202,4 +202,6 @@ export const en: Messages = {
   songsEmptyTitle: 'No songs yet',
   songsEmptyBody: 'Tap the music note in the player to find out what’s playing.',
   songsCleared: 'Songs cleared',
+  stationColor: 'Station color in the background',
+  stationColorHint: 'When off, the background is plain.',
 }

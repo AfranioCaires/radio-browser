@@ -3,6 +3,7 @@ import { useTranslation } from '@/features/i18n/hooks/use-translation'
 import { useSettings } from '../hooks/use-settings'
 import { SettingsGroup } from './settings-group'
 import { SettingsSegment } from './settings-segment'
+import { SettingsSwitch } from './settings-switch'
 
 export function AppearanceSettings() {
   const { t } = useTranslation()
@@ -19,6 +20,12 @@ export function AppearanceSettings() {
         ]}
         value={settings.theme}
         onChange={(theme) => updateSettings({ theme })}
+      />
+      <SettingsSwitch
+        label={t('stationColor')}
+        hint={t('stationColorHint')}
+        checked={settings.stationColor}
+        onChange={(stationColor) => updateSettings({ stationColor })}
       />
       <SettingsSegment
         label={t('navigation')}

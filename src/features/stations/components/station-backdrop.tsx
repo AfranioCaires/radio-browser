@@ -1,3 +1,4 @@
+import { useSettings } from '@/features/settings/hooks/use-settings'
 import { cn } from '@/lib/cn'
 
 import { useArtwork } from '../hooks/use-artwork'
@@ -11,7 +12,9 @@ interface StationBackdropProps {
 const LAYER = 'absolute -inset-[30%] size-[160%] max-w-none blur-[90px] saturate-150'
 
 export function StationBackdrop({ station, className }: StationBackdropProps) {
+  const { stationColor } = useSettings().settings
   const { imageUrl, color, onError } = useArtwork(station)
+  if (!stationColor) return null
 
   return (
     <div

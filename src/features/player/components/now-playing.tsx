@@ -28,7 +28,7 @@ export function NowPlaying({ station }: { station: Station | null }) {
         >
           <Drawer.Title className='sr-only'>{t('nowPlaying')}</Drawer.Title>
           {station && (
-            <div className='relative isolate h-full bg-background pt-(--safe-top) text-foreground scheme-dark shadow-[0_48px_0_var(--background)]'>
+            <div className='relative isolate h-full bg-background pt-(--safe-top) text-foreground shadow-[0_48px_0_var(--background)]'>
               <StationBackdrop key={station.id} station={station} className='-z-10' />
               <div className='relative grid h-full grid-rows-[64px_minmax(0,1fr)]'>
                 <DragHandle />
