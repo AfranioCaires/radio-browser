@@ -7,6 +7,7 @@ import { usePlayerStatus } from '../hooks/use-player-status'
 import { ConnectionFailure } from './connection-failure'
 import { NowPlayingTitle } from './now-playing-title'
 import { PlayerControls } from './player-controls'
+import { QualityPicker } from './quality-picker'
 import { SleepTimerPicker } from './sleep-timer-picker'
 import { VolumeControl } from './volume-control'
 
@@ -34,7 +35,8 @@ export function NowPlayingContent({ station }: { station: Station }) {
             <VolumeControl large />
             <div className='mt-3 flex items-center justify-between'>
               <SongButton station={station} className='-ml-3' />
-              <span className='-mr-2.5'>
+              <span className='-mr-2.5 flex items-center'>
+                <QualityPicker station={station} />
                 <SleepTimerPicker />
               </span>
             </div>

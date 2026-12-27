@@ -8,6 +8,7 @@ import { SongMenuItem } from '@/features/songs/components/song-menu-item'
 import type { Station } from '@/features/stations/lib/station'
 
 import { useSleepTimer } from '../hooks/use-sleep-timer'
+import { QualitySubmenu } from './quality-submenu'
 import { SleepTimerSubmenu } from './sleep-timer-submenu'
 
 export function PlayerMenu({ station }: { station: Station }) {
@@ -42,6 +43,7 @@ export function PlayerMenu({ station }: { station: Station }) {
               <Share />
               {t('shareStation')}
             </Menu.Item>
+            <QualitySubmenu station={station} />
             <SleepTimerSubmenu />
           </Menu.Popup>
         </Menu.Positioner>
