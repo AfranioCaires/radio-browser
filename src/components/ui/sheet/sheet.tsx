@@ -12,6 +12,7 @@ export interface SheetProps {
   onOpenChange: (open: boolean) => void
   children: ReactNode
   wide?: boolean
+  hidesTitle?: boolean
 }
 
 export function Sheet(props: SheetProps) {

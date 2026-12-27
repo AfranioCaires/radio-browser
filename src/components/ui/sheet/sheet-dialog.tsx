@@ -5,10 +5,18 @@ import { useTranslation } from '@/features/i18n/hooks/use-translation'
 import { cn } from '@/lib/cn'
 
 import { IconButton } from '../icon-button'
+import { CLOSE_BUTTON } from './close-button'
 import { useOverlayContainer } from './overlay-container'
 import type { SheetProps } from './sheet'
 
-export function SheetDialog({ title, open, onOpenChange, children, wide }: SheetProps) {
+export function SheetDialog({
+  title,
+  open,
+  onOpenChange,
+  children,
+  wide,
+  hidesTitle,
+}: SheetProps) {
   const { t } = useTranslation()
   const container = useOverlayContainer((state) => state.container)
 
@@ -25,11 +33,31 @@ export function SheetDialog({ title, open, onOpenChange, children, wide }: Sheet
             wide && 'w-[520px]',
           )}
         >
-          <header className='flex shrink-0 items-center justify-between py-3 pr-3 pl-5'>
-            <Dialog.Title className='text-xl/7 font-semibold tracking-[-0.02em]'>
+          <header
+            className={cn(
+              'flex shrink-0 items-center justify-between py-4 pr-4 pl-5',
+              hidesTitle && 'h-9 p-0',
+            )}
+          >
+            <Dialog.Title
+              className={cn(
+                'text-xl/7 font-semibold tracking-[-0.02em]',
+                hidesTitle && 'sr-only',
+              )}
+            >
               {title}
             </Dialog.Title>
-            <Dialog.Close render={<IconButton label={t('close')} />}>
+            <Dialog.Close
+              render={
+                <IconButton
+                  label={t('close')}
+                  className={cn(
+                    CLOSE_BUTTON,
+                    hidesTitle && 'absolute top-4 right-4 z-10',
+                  )}
+                />
+              }
+            >
               <X />
             </Dialog.Close>
           </header>

@@ -2,13 +2,21 @@ import { X } from 'lucide-react'
 import { Drawer } from 'vaul'
 
 import { useTranslation } from '@/features/i18n/hooks/use-translation'
+import { cn } from '@/lib/cn'
 
 import { IconButton } from '../icon-button'
+import { CLOSE_BUTTON } from './close-button'
 import { DragHandle } from './drag-handle'
 import type { SheetProps } from './sheet'
 import { useDrawerFocus } from './use-drawer-focus'
 
-export function SheetDrawer({ title, open, onOpenChange, children }: SheetProps) {
+export function SheetDrawer({
+  title,
+  open,
+  onOpenChange,
+  children,
+  hidesTitle,
+}: SheetProps) {
   const { t } = useTranslation()
   const focus = useDrawerFocus()
 
@@ -22,12 +30,25 @@ export function SheetDrawer({ title, open, onOpenChange, children }: SheetProps)
           className='fixed inset-x-0 bottom-0 z-40 flex max-h-[88dvh] flex-col rounded-t-[20px] border-t border-border bg-surface shadow-floating outline-none'
         >
           <DragHandle />
-          <header className='flex shrink-0 items-center justify-between pt-5 pr-2.5 pb-2 pl-5'>
-            <Drawer.Title className='text-xl/7 font-semibold tracking-[-0.02em]'>
+          <header
+            className={cn(
+              'flex shrink-0 items-center justify-between pt-6 pr-4 pb-3 pl-5',
+              hidesTitle && 'h-9 p-0',
+            )}
+          >
+            <Drawer.Title
+              className={cn(
+                'text-xl/7 font-semibold tracking-[-0.02em]',
+                hidesTitle && 'sr-only',
+              )}
+            >
               {title}
             </Drawer.Title>
             <Drawer.Close asChild>
-              <IconButton label={t('close')}>
+              <IconButton
+                label={t('close')}
+                className={cn(CLOSE_BUTTON, hidesTitle && 'absolute top-4 right-4 z-10')}
+              >
                 <X />
               </IconButton>
             </Drawer.Close>
